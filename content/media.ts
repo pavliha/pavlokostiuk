@@ -44,6 +44,20 @@ export const DRONE_SHOTS = {
   device: shot("device", "drones-device.webp", 1600, 1140),
 } as const
 
+export const CAMVIEW_SHOTS = {
+  phone: [
+    shot("password", "camview-password.webp", 720, 1413),
+    shot("live", "camview-live.webp", 720, 1413),
+    shot("recording", "camview-recording.webp", 720, 1413),
+    shot("saved", "camview-saved.webp", 720, 1413),
+    shot("settings", "camview-settings.webp", 720, 1413),
+    shot("wrongPassword", "camview-wrong-password.webp", 720, 1413),
+  ],
+  landscape: [shot("landscape", "camview-landscape.webp", 1440, 594)],
+  notification: [shot("notification", "camview-notification.webp", 800, 311)],
+  problems: [shot("unsupported", "camview-unsupported.webp", 1200, 385)],
+} as const
+
 export const INTO_GE_SHOTS = [
   HOMEPAGE,
   SHOP,

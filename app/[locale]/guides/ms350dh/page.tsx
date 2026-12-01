@@ -3,9 +3,10 @@ import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { hasLocale, useMessages, useTranslations } from "next-intl"
 import { use } from "react"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, Download } from "lucide-react"
 
 import BulletList from "@/components/BulletList"
+import CamviewShotGrid from "@/components/CamviewShotGrid"
 import CodeBlock from "@/components/CodeBlock"
 import GuideProse from "@/components/GuideProse"
 import GuideTable from "@/components/GuideTable"
@@ -15,7 +16,8 @@ import SiteNav from "@/components/SiteNav"
 import StepList from "@/components/StepList"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-import { EMAIL } from "@/content/site"
+import { CAMVIEW_SHOTS } from "@/content/media"
+import { CAMVIEW, CAMVIEW_DOWNLOAD, EMAIL } from "@/content/site"
 import { Link } from "@/i18n/navigation"
 import { locales, routing } from "@/i18n/routing"
 
@@ -149,15 +151,59 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
             </div>
           </section>
 
+          <section id="adapters" className="scroll-mt-20">
+            <Separator />
+            <div className="py-16 px-6 max-w-3xl mx-auto">
+              <SectionHeading title={t("adapters.title")} />
+              <GuideProse>{t("adapters.intro")}</GuideProse>
+              <GuideTable head={m.adapters.head} rows={m.adapters.rows} />
+              <GuideProse>{t("adapters.advice")}</GuideProse>
+            </div>
+          </section>
+
+          <section id="app" className="scroll-mt-20">
+            <Separator />
+            <div className="pt-16 pb-10 px-6 max-w-3xl mx-auto">
+              <SectionHeading title={t("app.title")} />
+              <GuideProse>{t("app.intro")}</GuideProse>
+              <div className="mb-6 flex flex-wrap gap-3">
+                <Button asChild size="lg" className="rounded-xl">
+                  <a href={CAMVIEW_DOWNLOAD} target="_blank" rel="noopener noreferrer">
+                    <Download />
+                    {t("app.download")}
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="rounded-xl">
+                  <a href={CAMVIEW} target="_blank" rel="noopener noreferrer">
+                    {t("app.source")}
+                  </a>
+                </Button>
+              </div>
+              <GuideProse>{t("app.requirements")}</GuideProse>
+              <h3 className="mt-10 mb-4 text-xl font-semibold text-ink">{t("app.setupTitle")}</h3>
+              <StepList items={m.app.steps} />
+            </div>
+            <div className="px-6 max-w-5xl mx-auto">
+              <CamviewShotGrid shots={CAMVIEW_SHOTS.phone} className="sm:grid-cols-2 lg:grid-cols-3" />
+            </div>
+            <div className="pt-6 pb-16 px-6 max-w-3xl mx-auto">
+              <CamviewShotGrid shots={CAMVIEW_SHOTS.landscape} className="mb-6" />
+              <CamviewShotGrid shots={CAMVIEW_SHOTS.notification} className="mb-10 max-w-md" />
+              <h3 className="mt-10 mb-4 text-xl font-semibold text-ink">{t("app.problemsTitle")}</h3>
+              <GuideProse>{t("app.problemsIntro")}</GuideProse>
+              <BulletList items={m.app.problems} className={BULLETS} itemClassName={BULLET_ITEM} dotClassName="bg-ledger" />
+              <CamviewShotGrid shots={CAMVIEW_SHOTS.problems} className="mb-10" />
+              <h3 className="mt-10 mb-4 text-xl font-semibold text-ink">{t("app.limitsTitle")}</h3>
+              <BulletList items={m.app.limits} className={BULLETS} itemClassName={BULLET_ITEM} dotClassName="bg-ledger" />
+            </div>
+          </section>
+
           <section id="phone" className="scroll-mt-20">
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
               <SectionHeading title={t("phone.title")} />
               <GuideProse>{t("phone.intro")}</GuideProse>
               <StepList items={m.phone.steps} />
-              <GuideProse>{t("phone.adaptersIntro")}</GuideProse>
-              <GuideTable head={m.phone.adaptersHead} rows={m.phone.adapters} />
-              <GuideProse>{t("phone.adaptersAdvice")}</GuideProse>
               <h3 className="mt-10 mb-4 text-xl font-semibold text-ink">{t("phone.quirksTitle")}</h3>
               <BulletList items={m.phone.quirks} className={BULLETS} itemClassName={BULLET_ITEM} dotClassName="bg-ledger" />
             </div>
