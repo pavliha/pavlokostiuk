@@ -1313,9 +1313,25 @@
         "body": "My board came with a static address, 192.168.1.188/24, and DHCP switched off. If your network uses a different range, the camera won't show up.",
         "items": [
           "The easiest way to find it is any ONVIF client: the camera answers ONVIF discovery and reports its address.",
-          "Web interface: http://<camera-address>/, user admin, the factory default password. Change it right away.",
-          "The address mode is under Configuration → Network → Basic: Static or DHCP."
-        ]
+          "Web interface: http://<camera-address>/, user admin, the factory default password. Change it right away."
+        ],
+        "shots": {
+          "login": {
+            "alt": "The camera's web login page with Username and Password fields",
+            "title": "http://<camera-address>/",
+            "body": "The camera's own login page. User admin, then the factory default password; change it right away."
+          },
+          "basic": {
+            "alt": "Camera web interface, Configuration → Network → Basic, with Mode set to DHCP and the address fields filled in by DHCP",
+            "title": "Configuration → Network → Basic",
+            "body": "Mode switches between a fixed address and DHCP. Pick DHCP and press Save, and the camera takes its address from your router or the phone. Mine is already on DHCP here."
+          },
+          "version": {
+            "alt": "Camera web interface, Information → Version, showing firmware MS350DH_V0-A-H5 V3.3.1.8 build 2024-06-21",
+            "title": "Information → Version",
+            "body": "Your firmware version is here. This guide was tested on V3.3.1.8; on another version, check the pinout with a multimeter before you trust it."
+          }
+        }
       },
       "streams": {
         "title": "Video streams",
@@ -1326,7 +1342,13 @@
         "body": [
           "Authentication is the usual kind, with the same login as the web interface. Both streams open in VLC. On my board the sub stream was H.265.",
           "If VLC shows a black screen after you enter the password, stop the stream and start it again: frames that arrived while the password prompt was open count as late, and the player drops them."
-        ]
+        ],
+        "shot": {
+          "alt": "Camera web interface, Configuration → Camera → Video, main stream set to H265, 2592X1944, 25 fps, VBR, 4000 kbps, Frame Interval 100",
+          "title": "Configuration → Camera → Video",
+          "body": "The main stream as it ships: H.265, 2592×1944, 25 fps, about 4 Mbit/s. The sub stream on the same page is D1 (704×576) at 500 kbit/s."
+        },
+        "keyframe": "Frame Interval is the gap between key frames, counted in frames. At 100 and 25 fps that's one every 4 seconds, and a player can only start on a key frame: CamView's picture and every recording begin on one, so they can take up to 4 seconds to appear. Set it to 25 for one key frame a second, at the cost of a little more bandwidth or a slightly softer picture."
       },
       "adapters": {
         "title": "Choosing a USB Ethernet adapter",
@@ -1449,9 +1471,20 @@
       "security": {
         "title": "Security",
         "items": [
-          "The firmware gives out the stream addresses, password hash included, over ONVIF to anyone on the network without logging in. Changing the password doesn't fix this. Keep the camera on a trusted or isolated network and never expose it to the internet.",
-          "The firmware includes a P2P cloud service. If you don't need it, turn it off under Network → P2P."
-        ]
+          "The firmware gives out the stream addresses, password hash included, over ONVIF to anyone on the network without logging in. Changing the password doesn't fix this. Keep the camera on a trusted or isolated network and never expose it to the internet."
+        ],
+        "shots": {
+          "ports": {
+            "alt": "Camera web interface, Network → Service Ports, with Onvif Authentication unticked and RTSP authentication on port 554",
+            "title": "Network → Service Ports",
+            "body": "Onvif Authentication is unticked out of the box, which is why ONVIF answers without a login. I haven't tested whether ticking it stops the leak above. RTSP on port 554 does ask for the password."
+          },
+          "p2p": {
+            "alt": "Camera web interface, Network → P2P, with Enable unticked",
+            "title": "Network → P2P",
+            "body": "The P2P cloud service. If you don't need it, untick Enable and press Save; it's off on my board."
+          }
+        }
       },
       "missing": {
         "title": "What's not covered",

@@ -12,7 +12,6 @@ import {
   CircleDot,
   CircleHelp,
   CirclePause,
-  CloudOff,
   Code,
   Download,
   EthernetPort,
@@ -21,7 +20,6 @@ import {
   Globe,
   Link2,
   MonitorPlay,
-  Network,
   PackageOpen,
   Radar,
   RefreshCw,
@@ -49,7 +47,7 @@ import SiteNav from "@/components/SiteNav"
 import StepList from "@/components/StepList"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-import { CAMVIEW_SHOTS, MS350DH_PHOTOS } from "@/content/media"
+import { CAMERA_UI, CAMVIEW_SHOTS, MS350DH_PHOTOS } from "@/content/media"
 import { CAMVIEW, CAMVIEW_DOWNLOAD, EMAIL } from "@/content/site"
 import { Link } from "@/i18n/navigation"
 import { locales, routing } from "@/i18n/routing"
@@ -101,11 +99,11 @@ const HERO_ICONS = [Cable, Timer, CircleDot, Code]
 const NEEDS_ICONS = [Zap, Cable, Gauge, Smartphone, Download]
 const PINOUT_NOTE_ICONS = [ArrowLeftRight, CircleCheck, Link2]
 const TRAP_ICONS = [TriangleAlert, TriangleAlert, TriangleAlert]
-const FIND_ICONS = [Radar, Globe, Network]
+const FIND_ICONS = [Radar, Globe]
 const PROBLEM_ICONS = [Usb, EthernetPort, VideoOff]
 const LIMIT_ICONS = [VolumeX, CirclePause, Unplug, FileX]
 const QUIRK_ICONS = [Unplug, RefreshCw]
-const SECURITY_ICONS = [ShieldAlert, CloudOff]
+const SECURITY_ICONS = [ShieldAlert]
 const PINOUT_STATUSES = ["unknown", "unknown", "ok", "ok", "ok", "ok", "ok", "ok"] as const
 const ADAPTER_STATUSES = ["ok", "unknown", "no", "no"] as const
 
@@ -247,6 +245,13 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
               <GuideHeading icon={Radar} title={t("find.title")} />
               <GuideProse>{t("find.body")}</GuideProse>
               <IconList items={m.find.items} icons={FIND_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-primary" />
+              <div className="grid gap-6">
+                <div className="max-w-sm">
+                  <ScreenshotCard src={CAMERA_UI.login.src} width={CAMERA_UI.login.width} height={CAMERA_UI.login.height} {...m.find.shots.login} />
+                </div>
+                <ScreenshotCard src={CAMERA_UI.basic.src} width={CAMERA_UI.basic.width} height={CAMERA_UI.basic.height} {...m.find.shots.basic} />
+                <ScreenshotCard src={CAMERA_UI.version.src} width={CAMERA_UI.version.width} height={CAMERA_UI.version.height} {...m.find.shots.version} />
+              </div>
             </div>
           </section>
 
@@ -258,6 +263,10 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
               {m.streams.body.map((paragraph) => (
                 <GuideProse key={paragraph}>{paragraph}</GuideProse>
               ))}
+              <div className="mb-8">
+                <ScreenshotCard src={CAMERA_UI.video.src} width={CAMERA_UI.video.width} height={CAMERA_UI.video.height} {...m.streams.shot} />
+              </div>
+              <GuideProse>{t("streams.keyframe")}</GuideProse>
             </div>
           </section>
 
@@ -333,6 +342,10 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
             <div className="py-16 px-6 max-w-3xl mx-auto">
               <GuideHeading icon={ShieldAlert} title={t("security.title")} />
               <IconList items={m.security.items} icons={SECURITY_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-destructive" />
+              <div className="grid gap-6">
+                <ScreenshotCard src={CAMERA_UI.ports.src} width={CAMERA_UI.ports.width} height={CAMERA_UI.ports.height} {...m.security.shots.ports} />
+                <ScreenshotCard src={CAMERA_UI.p2p.src} width={CAMERA_UI.p2p.width} height={CAMERA_UI.p2p.height} {...m.security.shots.p2p} />
+              </div>
             </div>
           </section>
 
