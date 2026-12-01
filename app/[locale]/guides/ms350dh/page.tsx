@@ -4,15 +4,46 @@ import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { hasLocale, useMessages, useTranslations } from "next-intl"
 import { use } from "react"
-import { ArrowLeft, Download } from "lucide-react"
+import {
+  ArrowLeft,
+  ArrowLeftRight,
+  Cable,
+  CircleCheck,
+  CircleDot,
+  CircleHelp,
+  CirclePause,
+  CloudOff,
+  Code,
+  Download,
+  EthernetPort,
+  FileX,
+  Gauge,
+  Globe,
+  Link2,
+  MonitorPlay,
+  Network,
+  PackageOpen,
+  Radar,
+  RefreshCw,
+  ShieldAlert,
+  Smartphone,
+  Timer,
+  TriangleAlert,
+  Unplug,
+  Usb,
+  Video,
+  VideoOff,
+  VolumeX,
+  Zap,
+} from "lucide-react"
 
-import BulletList from "@/components/BulletList"
 import CamviewShotGrid from "@/components/CamviewShotGrid"
 import CodeBlock from "@/components/CodeBlock"
+import GuideHeading from "@/components/GuideHeading"
 import ScreenshotCard from "@/components/ScreenshotCard"
 import GuideProse from "@/components/GuideProse"
 import GuideTable from "@/components/GuideTable"
-import SectionHeading from "@/components/SectionHeading"
+import IconList from "@/components/IconList"
 import { GlobalFooter } from "@/components/SiteChrome"
 import SiteNav from "@/components/SiteNav"
 import StepList from "@/components/StepList"
@@ -63,8 +94,20 @@ export const generateMetadata = async ({
   }
 }
 
-const BULLETS = "space-y-3 max-w-2xl mb-8"
-const BULLET_ITEM = "text-base text-ink-2 leading-[1.6]"
+const LIST = "space-y-4 max-w-2xl mb-8"
+const LIST_ITEM = "text-[1.0625rem] sm:text-lg leading-[1.6] text-foreground/90"
+
+const HERO_ICONS = [Cable, Timer, CircleDot, Code]
+const NEEDS_ICONS = [Zap, Cable, Gauge, Smartphone, Download]
+const PINOUT_NOTE_ICONS = [ArrowLeftRight, CircleCheck, Link2]
+const TRAP_ICONS = [TriangleAlert, TriangleAlert, TriangleAlert]
+const FIND_ICONS = [Radar, Globe, Network]
+const PROBLEM_ICONS = [Usb, EthernetPort, VideoOff]
+const LIMIT_ICONS = [VolumeX, CirclePause, Unplug, FileX]
+const QUIRK_ICONS = [Unplug, RefreshCw]
+const SECURITY_ICONS = [ShieldAlert, CloudOff]
+const PINOUT_STATUSES = ["unknown", "unknown", "ok", "ok", "ok", "ok", "ok", "ok"] as const
+const ADAPTER_STATUSES = ["ok", "unknown", "no", "no"] as const
 
 const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) => {
   const { locale } = use(params)
@@ -108,11 +151,12 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
                 {t("hero.title")}
               </h1>
               <p className="text-foreground/80 text-lg mb-6 leading-relaxed">{t("hero.intro")}</p>
-              <BulletList
+              <IconList
                 items={m.hero.points}
-                className="space-y-2 mb-8"
-                itemClassName="text-base text-ink leading-[1.5] font-medium"
-                dotClassName="bg-primary"
+                icons={HERO_ICONS}
+                className="space-y-2.5 mb-8"
+                itemClassName="text-base sm:text-[1.0625rem] text-ink leading-[1.5] font-medium"
+                iconClassName="text-primary"
               />
               <div className="flex items-center gap-3 mb-6 flex-wrap">
                 <Button asChild size="lg" className="rounded-xl">
@@ -146,8 +190,8 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
           <section id="needs" className="scroll-mt-20">
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
-              <SectionHeading title={t("needs.title")} />
-              <BulletList items={m.needs.items} className={BULLETS} itemClassName={BULLET_ITEM} dotClassName="bg-ledger" />
+              <GuideHeading icon={PackageOpen} title={t("needs.title")} />
+              <IconList items={m.needs.items} icons={NEEDS_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-primary" />
               <ScreenshotCard
                 src={MS350DH_PHOTOS.boardSide.src}
                 width={MS350DH_PHOTOS.boardSide.width}
@@ -162,7 +206,7 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
           <section id="pinout" className="scroll-mt-20">
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
-              <SectionHeading title={t("pinout.title")} />
+              <GuideHeading icon={Cable} title={t("pinout.title")} />
               <GuideProse>{t("pinout.orientation")}</GuideProse>
               <div className="mb-8">
                 <ScreenshotCard
@@ -174,17 +218,17 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
                   body={t("pinout.photo.body")}
                 />
               </div>
-              <GuideTable head={m.pinout.head} rows={m.pinout.rows} />
-              <BulletList items={m.pinout.notes} className={BULLETS} itemClassName={BULLET_ITEM} dotClassName="bg-ledger" />
+              <GuideTable head={m.pinout.head} rows={m.pinout.rows} statuses={PINOUT_STATUSES} />
+              <IconList items={m.pinout.notes} icons={PINOUT_NOTE_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-primary" />
             </div>
           </section>
 
           <section id="check" className="scroll-mt-20">
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
-              <SectionHeading title={t("check.title")} />
+              <GuideHeading icon={Gauge} title={t("check.title")} />
               <GuideProse>{t("check.intro")}</GuideProse>
-              <StepList items={m.check.traps} />
+              <IconList items={m.check.traps} icons={TRAP_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-destructive" />
               <GuideProse>{t("check.result")}</GuideProse>
             </div>
           </section>
@@ -192,7 +236,7 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
           <section id="power" className="scroll-mt-20">
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
-              <SectionHeading title={t("power.title")} />
+              <GuideHeading icon={Zap} title={t("power.title")} />
               <StepList items={m.power.steps} />
             </div>
           </section>
@@ -200,16 +244,16 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
           <section id="find" className="scroll-mt-20">
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
-              <SectionHeading title={t("find.title")} />
+              <GuideHeading icon={Radar} title={t("find.title")} />
               <GuideProse>{t("find.body")}</GuideProse>
-              <BulletList items={m.find.items} className={BULLETS} itemClassName={BULLET_ITEM} dotClassName="bg-ledger" />
+              <IconList items={m.find.items} icons={FIND_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-primary" />
             </div>
           </section>
 
           <section id="streams" className="scroll-mt-20">
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
-              <SectionHeading title={t("streams.title")} />
+              <GuideHeading icon={Video} title={t("streams.title")} />
               <CodeBlock lines={m.streams.code} />
               {m.streams.body.map((paragraph) => (
                 <GuideProse key={paragraph}>{paragraph}</GuideProse>
@@ -220,9 +264,9 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
           <section id="adapters" className="scroll-mt-20">
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
-              <SectionHeading title={t("adapters.title")} />
+              <GuideHeading icon={Usb} title={t("adapters.title")} />
               <GuideProse>{t("adapters.intro")}</GuideProse>
-              <GuideTable head={m.adapters.head} rows={m.adapters.rows} />
+              <GuideTable head={m.adapters.head} rows={m.adapters.rows} statuses={ADAPTER_STATUSES} />
               <GuideProse>{t("adapters.advice")}</GuideProse>
             </div>
           </section>
@@ -230,7 +274,7 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
           <section id="app" className="scroll-mt-20">
             <Separator />
             <div className="pt-16 pb-10 px-6 max-w-3xl mx-auto">
-              <SectionHeading title={t("app.title")} />
+              <GuideHeading icon={Smartphone} title={t("app.title")} />
               <GuideProse>{t("app.intro")}</GuideProse>
               <div className="mb-6 flex flex-wrap gap-3">
                 <Button asChild size="lg" className="rounded-xl">
@@ -257,28 +301,28 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
               <CamviewShotGrid shots={CAMVIEW_SHOTS.notification} className="mb-10 max-w-md" />
               <h3 className="mt-10 mb-4 text-xl font-semibold text-ink">{t("app.problemsTitle")}</h3>
               <GuideProse>{t("app.problemsIntro")}</GuideProse>
-              <BulletList items={m.app.problems} className={BULLETS} itemClassName={BULLET_ITEM} dotClassName="bg-ledger" />
+              <IconList items={m.app.problems} icons={PROBLEM_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-primary" />
               <CamviewShotGrid shots={CAMVIEW_SHOTS.problems} className="mb-10" />
               <h3 className="mt-10 mb-4 text-xl font-semibold text-ink">{t("app.limitsTitle")}</h3>
-              <BulletList items={m.app.limits} className={BULLETS} itemClassName={BULLET_ITEM} dotClassName="bg-ledger" />
+              <IconList items={m.app.limits} icons={LIMIT_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-muted-foreground" />
             </div>
           </section>
 
           <section id="phone" className="scroll-mt-20">
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
-              <SectionHeading title={t("phone.title")} />
+              <GuideHeading icon={MonitorPlay} title={t("phone.title")} />
               <GuideProse>{t("phone.intro")}</GuideProse>
               <StepList items={m.phone.steps} />
               <h3 className="mt-10 mb-4 text-xl font-semibold text-ink">{t("phone.quirksTitle")}</h3>
-              <BulletList items={m.phone.quirks} className={BULLETS} itemClassName={BULLET_ITEM} dotClassName="bg-ledger" />
+              <IconList items={m.phone.quirks} icons={QUIRK_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-primary" />
             </div>
           </section>
 
           <section id="record" className="scroll-mt-20">
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
-              <SectionHeading title={t("record.title")} />
+              <GuideHeading icon={CircleDot} title={t("record.title")} />
               <GuideProse>{t("record.intro")}</GuideProse>
               <CodeBlock lines={[m.record.code]} />
             </div>
@@ -287,15 +331,15 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
           <section id="security" className="scroll-mt-20">
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
-              <SectionHeading title={t("security.title")} />
-              <BulletList items={m.security.items} className={BULLETS} itemClassName={BULLET_ITEM} dotClassName="bg-primary" />
+              <GuideHeading icon={ShieldAlert} title={t("security.title")} />
+              <IconList items={m.security.items} icons={SECURITY_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-destructive" />
             </div>
           </section>
 
           <section id="missing" className="scroll-mt-20">
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
-              <SectionHeading title={t("missing.title")} />
+              <GuideHeading icon={CircleHelp} title={t("missing.title")} />
               <GuideProse>{t("missing.body")}</GuideProse>
             </div>
           </section>
@@ -303,7 +347,7 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
           <section id="get" className="scroll-mt-20">
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
-              <SectionHeading title={t("cta.title")} />
+              <GuideHeading icon={Download} title={t("cta.title")} />
               <GuideProse>{t("cta.body")}</GuideProse>
               <div className="flex flex-wrap gap-3">
                 <Button asChild size="lg" className="rounded-xl">
