@@ -1190,17 +1190,27 @@
     "back": "All guides",
     "ms350dh": {
       "meta": {
-        "title": "MS350DH-USB IP camera: pinout, first power-up and Android streaming",
-        "description": "Connector pinout for the MS350DH-USB 5 MP camera board, how to verify it with a multimeter, and how to watch and record it on an Android phone over a USB Ethernet adapter with the free CamView app."
+        "title": "MS350DH-USB pinout, setup and live video on an Android phone",
+        "description": "Measured pinout for the MS350DH-USB 5 MP camera board, a safe first power-up, and a free app to watch and record it on an Android phone over one cable."
       },
       "card": {
         "title": "MS350DH-USB camera board",
-        "summary": "Connector pinout, a safe first power-up, and streaming to an Android phone over a cable."
+        "summary": "Measured pinout, a safe first power-up, and live 5 MP video on an Android phone over one cable."
       },
       "hero": {
         "kicker": "Hardware guide",
-        "title": "MS350DH-USB: pinout, first power-up and streaming to Android",
-        "intro": "The MS350DH-USB is a common 38×38 mm, 5 MP IP camera board from Shenzhen Zhongxi Security (NIHON brand). Its datasheet lists the specs but not the connector pinout. Below is the pinout I measured and confirmed with a working link, and the whole path to live video on a phone.",
+        "title": "MS350DH-USB: the measured pinout, and live 5 MP video on your phone",
+        "intro": "The MS350DH-USB is a common 38×38 mm, 5 MP IP camera board from Shenzhen Zhongxi Security (NIHON brand). Its datasheet skips the connector pinout, and one wrong wire puts 12 V where it doesn't belong. Here's the pinout I measured on a working board, and a free app that shows the camera on an Android phone over a single cable: no router, no Wi-Fi, no laptop.",
+        "points": [
+          "8-pin PWR NET pinout, checked with a multimeter and a working link",
+          "2592×1944 at 25 fps on the phone, decoded in about 20 ms",
+          "Records MP4 without re-encoding, and keeps recording in the background",
+          "Free and open source"
+        ],
+        "download": "Get CamView for Android",
+        "pinout": "Jump to the pinout",
+        "imageAlt": "My bench: the MS350DH-USB board on its harness, an Ethernet cable into a USB-C adapter, and a phone in landscape showing the camera's live picture in CamView",
+        "imageCaption": "The whole chain on my bench: camera → Ethernet cable → USB-C adapter → phone running CamView.",
         "tested": "Tested on one board with firmware V3.3.1.8 (June 2024). Other board or firmware revisions may differ, so don't skip the multimeter checks."
       },
       "needs": {
@@ -1211,7 +1221,12 @@
           "A multimeter.",
           "An Android 10 or newer phone and a USB Ethernet adapter with a supported chip (see below).",
           "The free CamView app, or any RTSP player such as VLC."
-        ]
+        ],
+        "photo": {
+          "alt": "The MS350DH-USB camera board with its lens and an 8-wire harness, seen from the side",
+          "title": "The board on its harness",
+          "body": "The MS350DH-USB with its lens and the 8-wire harness. The white connectors are on the back of the board."
+        }
       },
       "pinout": {
         "title": "PWR NET connector pinout",
@@ -1267,7 +1282,12 @@
           "I didn't work out which pair transmits and which receives: the 100 Mbit link came up straight away, because modern ports detect the direction themselves. No link? Swap the two pairs.",
           "Polarity inside a pair doesn't matter at 100 Mbit.",
           "In a ready-made harness, the wires twisted around each other are the pairs. Keep them together."
-        ]
+        ],
+        "photo": {
+          "alt": "The MS350DH-USB from the lens side, with the PWR NET label along the top edge and copper-ringed mounting holes in the corners",
+          "title": "The board from the lens side",
+          "body": "The PWR NET label runs along the top edge, and the harness plugs in on the back, so find pin 1 by the landmarks above: the corner mounting hole and the power regulators."
+        }
       },
       "check": {
         "title": "Checking it yourself",
@@ -1336,8 +1356,8 @@
         "advice": "Buy by chip name, not by brand. An ASIX chip is the safest choice. Avoid listings that only say RTL8153: the older chip that works and the newer RTL8153B that doesn't share one USB ID, so you can't tell them apart until you plug one in. A nameless “USB 2.0 10/100” adapter is almost always an SR9700. CamView names the chip when the phone can't drive it."
       },
       "app": {
-        "title": "Watching and recording with CamView",
-        "intro": "CamView is a free Android app I wrote for this camera. Plug the adapter into the phone and it does the rest: it turns on Ethernet tethering, finds the camera on the cable, plays the 5 MP main stream with about 20 ms of decoding delay and records MP4 files without re-encoding. It also takes care of both annoyances of the manual method below: after every replug it turns tethering back on and finds the camera again.",
+        "title": "Live video on your phone with CamView",
+        "intro": "Plug the adapter into the phone and CamView does the rest. It turns on Ethernet tethering, finds the camera on the cable and plays the 5 MP stream, decoded in about 20 ms. Recording saves the camera's own H.265 or H.264 into an MP4 without re-encoding, and keeps going when you leave the app. After a replug it turns tethering back on and finds the camera again, so you skip both annoyances of the manual method below. I wrote it for this camera; it's free and open source.",
         "download": "Download CamView",
         "source": "Source code",
         "requirements": "Needs Android 10 or newer. CamView isn't on Google Play: download the APK from GitHub and let your browser or file manager install it when Android asks. Tested on a OnePlus 6 with LineageOS (Android 15).",
@@ -1354,15 +1374,10 @@
             "title": "Password",
             "body": "The only question CamView asks. The keyboard is already open, and Go on it connects straight away."
           },
-          "live": {
-            "alt": "Live 5 MP video from the camera in CamView, with the stream details at the top and the record button at the bottom",
-            "title": "Live view",
-            "body": "The picture appears with the very first frame. The line under LIVE shows codec, resolution, frame rate, bitrate and decoding delay. Tap the picture to hide the controls."
-          },
           "recording": {
             "alt": "CamView while recording, with a red REC 00:05 timer at the top and a stop button",
             "title": "Recording",
-            "body": "The red button records the camera's own H.265 or H.264 into an MP4 without re-encoding, so no quality is lost. The timer shows at the top."
+            "body": "The red button records the camera's own H.265 or H.264 into an MP4 without re-encoding, so no quality is lost. The timer sits next to LIVE, above the stream details: codec, resolution, frame rate, bitrate and decoding delay."
           },
           "saved": {
             "alt": "CamView after a recording, with the message Saved to Movies/CamView and a thumbnail of the last recording",
@@ -1382,7 +1397,7 @@
           "landscape": {
             "alt": "CamView in landscape, with the video in the middle and the record button at the right edge",
             "title": "Landscape",
-            "body": "Turn the phone and the record button moves to the right edge, under your thumb, like in a camera app."
+            "body": "Turn the phone and the record button moves to the right edge, under your thumb, like in a camera app. Tap the picture to hide the controls."
           },
           "notification": {
             "alt": "CamView notification in Android: Recording, MS350DH, with a Stop recording button",
@@ -1440,8 +1455,13 @@
       },
       "missing": {
         "title": "What's not covered",
-        "body": "Pins 1 and 2 are still unverified, and I haven't looked into the board's other connectors (USB, IOX, LED, R_CUT). If you have exact data, write to me and I'll add it.",
-        "contact": "Email me"
+        "body": "Pins 1 and 2 are still unverified, and I haven't looked into the board's other connectors (USB, IOX, LED, R_CUT). If you have exact data, write to me and I'll add it."
+      },
+      "cta": {
+        "title": "Got an MS350DH-USB on your bench?",
+        "body": "Download CamView and the camera can be live on your phone in a few minutes. Something on your board doesn't match this guide? Write to me and I'll add it.",
+        "download": "Get CamView for Android",
+        "email": "Email me"
       }
     }
   }

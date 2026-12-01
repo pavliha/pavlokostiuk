@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Image from "next/image"
 import { notFound } from "next/navigation"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { hasLocale, useMessages, useTranslations } from "next-intl"
@@ -8,6 +9,7 @@ import { ArrowLeft, Download } from "lucide-react"
 import BulletList from "@/components/BulletList"
 import CamviewShotGrid from "@/components/CamviewShotGrid"
 import CodeBlock from "@/components/CodeBlock"
+import ScreenshotCard from "@/components/ScreenshotCard"
 import GuideProse from "@/components/GuideProse"
 import GuideTable from "@/components/GuideTable"
 import SectionHeading from "@/components/SectionHeading"
@@ -16,7 +18,7 @@ import SiteNav from "@/components/SiteNav"
 import StepList from "@/components/StepList"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-import { CAMVIEW_SHOTS } from "@/content/media"
+import { CAMVIEW_SHOTS, MS350DH_PHOTOS } from "@/content/media"
 import { CAMVIEW, CAMVIEW_DOWNLOAD, EMAIL } from "@/content/site"
 import { Link } from "@/i18n/navigation"
 import { locales, routing } from "@/i18n/routing"
@@ -32,10 +34,25 @@ export const generateMetadata = async ({
 }): Promise<Metadata> => {
   const { locale } = await params
   if (!hasLocale(routing.locales, locale)) notFound()
-  const t = await getTranslations({ locale, namespace: "guides.ms350dh.meta" })
+  const t = await getTranslations({ locale, namespace: "guides.ms350dh" })
   return {
-    title: t("title"),
-    description: t("description"),
+    title: t("meta.title"),
+    description: t("meta.description"),
+    openGraph: {
+      type: "article",
+      title: t("meta.title"),
+      description: t("meta.description"),
+      url: `/${locale}${PATH}`,
+      images: [
+        {
+          url: MS350DH_PHOTOS.setup.src,
+          width: MS350DH_PHOTOS.setup.width,
+          height: MS350DH_PHOTOS.setup.height,
+          alt: t("hero.imageAlt"),
+        },
+      ],
+    },
+    twitter: { card: "summary_large_image" },
     alternates: {
       canonical: `/${locale}${PATH}`,
       languages: {
@@ -74,23 +91,54 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
       />
 
       <main>
-        <header className="px-6 sm:px-10 pt-32 pb-14">
-          <div className="max-w-3xl mx-auto">
-            <Link
-              href="/guides"
-              className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <ArrowLeft className="size-4" />
-              {guides("back")}
-            </Link>
-            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3">
-              {t("hero.kicker")}
-            </p>
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.05] text-foreground mb-6 text-balance">
-              {t("hero.title")}
-            </h1>
-            <p className="text-foreground/80 text-lg mb-6 leading-relaxed">{t("hero.intro")}</p>
-            <p className="text-sm text-muted-foreground leading-relaxed">{t("hero.tested")}</p>
+        <header className="px-6 sm:px-10 pt-32 pb-16">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] gap-12 lg:gap-14 items-center">
+            <div>
+              <Link
+                href="/guides"
+                className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <ArrowLeft className="size-4" />
+                {guides("back")}
+              </Link>
+              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3">
+                {t("hero.kicker")}
+              </p>
+              <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.05] text-foreground mb-6 text-balance">
+                {t("hero.title")}
+              </h1>
+              <p className="text-foreground/80 text-lg mb-6 leading-relaxed">{t("hero.intro")}</p>
+              <BulletList
+                items={m.hero.points}
+                className="space-y-2 mb-8"
+                itemClassName="text-base text-ink leading-[1.5] font-medium"
+                dotClassName="bg-primary"
+              />
+              <div className="flex items-center gap-3 mb-6 flex-wrap">
+                <Button asChild size="lg" className="rounded-xl">
+                  <a href={CAMVIEW_DOWNLOAD} target="_blank" rel="noopener noreferrer">
+                    <Download />
+                    {t("hero.download")}
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="rounded-xl">
+                  <a href="#pinout">{t("hero.pinout")}</a>
+                </Button>
+              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed">{t("hero.tested")}</p>
+            </div>
+            <figure>
+              <Image
+                src={MS350DH_PHOTOS.setup.src}
+                alt={t("hero.imageAlt")}
+                width={MS350DH_PHOTOS.setup.width}
+                height={MS350DH_PHOTOS.setup.height}
+                sizes="(min-width: 1024px) 600px, 100vw"
+                priority
+                className="w-full h-auto rounded-2xl border border-rule shadow-2xl"
+              />
+              <figcaption className="mt-3 text-sm text-muted-foreground">{t("hero.imageCaption")}</figcaption>
+            </figure>
           </div>
         </header>
 
@@ -100,6 +148,14 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
             <div className="py-16 px-6 max-w-3xl mx-auto">
               <SectionHeading title={t("needs.title")} />
               <BulletList items={m.needs.items} className={BULLETS} itemClassName={BULLET_ITEM} dotClassName="bg-ledger" />
+              <ScreenshotCard
+                src={MS350DH_PHOTOS.boardSide.src}
+                width={MS350DH_PHOTOS.boardSide.width}
+                height={MS350DH_PHOTOS.boardSide.height}
+                alt={t("needs.photo.alt")}
+                title={t("needs.photo.title")}
+                body={t("needs.photo.body")}
+              />
             </div>
           </section>
 
@@ -108,6 +164,16 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
             <div className="py-16 px-6 max-w-3xl mx-auto">
               <SectionHeading title={t("pinout.title")} />
               <GuideProse>{t("pinout.orientation")}</GuideProse>
+              <div className="mb-8">
+                <ScreenshotCard
+                  src={MS350DH_PHOTOS.boardTop.src}
+                  width={MS350DH_PHOTOS.boardTop.width}
+                  height={MS350DH_PHOTOS.boardTop.height}
+                  alt={t("pinout.photo.alt")}
+                  title={t("pinout.photo.title")}
+                  body={t("pinout.photo.body")}
+                />
+              </div>
               <GuideTable head={m.pinout.head} rows={m.pinout.rows} />
               <BulletList items={m.pinout.notes} className={BULLETS} itemClassName={BULLET_ITEM} dotClassName="bg-ledger" />
             </div>
@@ -231,9 +297,25 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
             <div className="py-16 px-6 max-w-3xl mx-auto">
               <SectionHeading title={t("missing.title")} />
               <GuideProse>{t("missing.body")}</GuideProse>
-              <Button asChild size="lg" className="rounded-xl">
-                <a href={`mailto:${EMAIL}`}>{t("missing.contact")}</a>
-              </Button>
+            </div>
+          </section>
+
+          <section id="get" className="scroll-mt-20">
+            <Separator />
+            <div className="py-16 px-6 max-w-3xl mx-auto">
+              <SectionHeading title={t("cta.title")} />
+              <GuideProse>{t("cta.body")}</GuideProse>
+              <div className="flex flex-wrap gap-3">
+                <Button asChild size="lg" className="rounded-xl">
+                  <a href={CAMVIEW_DOWNLOAD} target="_blank" rel="noopener noreferrer">
+                    <Download />
+                    {t("cta.download")}
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="rounded-xl">
+                  <a href={`mailto:${EMAIL}`}>{t("cta.email")}</a>
+                </Button>
+              </div>
             </div>
           </section>
         </article>

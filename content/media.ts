@@ -44,10 +44,15 @@ export const DRONE_SHOTS = {
   device: shot("device", "drones-device.webp", 1600, 1140),
 } as const
 
+export const MS350DH_PHOTOS = {
+  setup: shot("setup", "camview-bench-setup.webp", 1600, 1200),
+  boardSide: shot("boardSide", "camview-bench-board-side.webp", 1200, 589),
+  boardTop: shot("boardTop", "camview-bench-board-top.webp", 1200, 991),
+} as const
+
 export const CAMVIEW_SHOTS = {
   phone: [
     shot("password", "camview-password.webp", 720, 1413),
-    shot("live", "camview-live.webp", 720, 1413),
     shot("recording", "camview-recording.webp", 720, 1413),
     shot("saved", "camview-saved.webp", 720, 1413),
     shot("settings", "camview-settings.webp", 720, 1413),
