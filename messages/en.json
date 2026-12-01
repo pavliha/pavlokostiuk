@@ -15,7 +15,8 @@
     "language": "Language",
     "about": "About",
     "prototype": "Your shop, free",
-    "drones": "Drones"
+    "drones": "Drones",
+    "guides": "Guides"
   },
   "common": {
     "visitSite": "Visit Site",
@@ -1173,6 +1174,192 @@
       "title": "Hiring a lead for ground control or drone software?",
       "body": "Remote from Tbilisi (GMT+4), available now. Send the role and I'll reply with the parts of this work that match it — and what I'd build first.",
       "email": "Email me"
+    }
+  },
+  "guides": {
+    "meta": {
+      "title": "Pavlo Kostiuk | Guides",
+      "description": "Hands-on notes from my bench: wiring, measuring and streaming hardware, with the dead ends left in so you can skip them."
+    },
+    "index": {
+      "kicker": "Guides",
+      "title": "Notes from the bench",
+      "intro": "Step-by-step notes from hardware I wired, measured and got working. The mistakes stay in, so you can skip them.",
+      "read": "Read the guide"
+    },
+    "back": "All guides",
+    "ms350dh": {
+      "meta": {
+        "title": "MS350DH-USB IP camera: pinout, first power-up and Android streaming",
+        "description": "Connector pinout for the MS350DH-USB 5 MP camera board, how to verify it with a multimeter, and how to stream it to an Android phone over a USB Ethernet adapter."
+      },
+      "card": {
+        "title": "MS350DH-USB camera board",
+        "summary": "Connector pinout, a safe first power-up, and streaming to an Android phone over a cable."
+      },
+      "hero": {
+        "kicker": "Hardware guide",
+        "title": "MS350DH-USB: pinout, first power-up and streaming to Android",
+        "intro": "The MS350DH-USB is a common 38×38 mm, 5 MP IP camera board from Shenzhen Zhongxi Security (NIHON brand). Its datasheet lists the specs but not the connector pinout. Below is the pinout I measured and confirmed with a working link, and the whole path to live video on a phone.",
+        "tested": "Tested on one board with firmware V3.3.1.8 (June 2024). Other board or firmware revisions may differ, so don't skip the multimeter checks."
+      },
+      "needs": {
+        "title": "What you need",
+        "items": [
+          "A 12 V power supply. The board draws up to 2 W.",
+          "A harness with an 8-pin plug for the PWR NET connector and an RJ45 socket.",
+          "A multimeter.",
+          "For the phone: a USB Ethernet adapter with a supported chip (see below)."
+        ]
+      },
+      "pinout": {
+        "title": "PWR NET connector pinout",
+        "orientation": "Count the pins left to right with the PWR NET connector on the top edge: pin 1 is next to the corner mounting hole, pin 8 next to the power regulators.",
+        "head": [
+          "Pin",
+          "Function",
+          "Status"
+        ],
+        "rows": [
+          [
+            "1",
+            "Probably the link/activity LED output",
+            "Unverified, left unconnected"
+          ],
+          [
+            "2",
+            "Probably the link/activity LED output",
+            "Unverified, left unconnected"
+          ],
+          [
+            "3",
+            "Ethernet, pair A",
+            "Confirmed"
+          ],
+          [
+            "4",
+            "Ethernet, pair A",
+            "Confirmed"
+          ],
+          [
+            "5",
+            "Ethernet, pair B",
+            "Confirmed"
+          ],
+          [
+            "6",
+            "Ethernet, pair B",
+            "Confirmed"
+          ],
+          [
+            "7",
+            "Ground",
+            "Confirmed"
+          ],
+          [
+            "8",
+            "+12 V",
+            "Confirmed"
+          ]
+        ],
+        "notes": [
+          "I didn't work out which pair transmits and which receives: the 100 Mbit link came up straight away, because modern ports detect the direction themselves. No link? Swap the two pairs.",
+          "Polarity inside a pair doesn't matter at 100 Mbit.",
+          "In a ready-made harness, the wires twisted around each other are the pairs. Keep them together."
+        ]
+      },
+      "check": {
+        "title": "Checking it yourself",
+        "intro": "Confirm ground and +12 V before applying power. The only way to kill the board is 12 V on the wrong pin; Ethernet mistakes are harmless. These three traps cost me the most time:",
+        "traps": [
+          "The mounting holes are not ground. On this board they connect to nothing, so measure between the connector's pins instead.",
+          "A cheap multimeter lies at low resistance. Touch the probes together: if it reads 10–15 Ω instead of zero, that is the leads, so subtract it. If the reading drifts, replace the battery first.",
+          "The Ethernet pins read almost zero ohms to ground. They run into transformer windings, so pins 3–6 show about 0 Ω to pin 7, and a beep doesn't mean ground. The usual rule of about 100 Ω across a pair doesn't apply here."
+        ],
+        "result": "What you should end up with: pins 3–7 joined at about 0 Ω, and pins 1, 2 and 8 isolated from them. Pin 8 sits by the regulators and is the power input; pin 7 next to it is ground."
+      },
+      "power": {
+        "title": "First power-up",
+        "steps": [
+          "Check the power supply's polarity with the multimeter.",
+          "Minus to pin 7, plus to pin 8. Nothing else connected.",
+          "Within a few seconds the IR-cut filter clicks and the board gets slightly warm.",
+          "Connect Ethernet. The first time, use a router or switch rather than plugging straight into a laptop."
+        ]
+      },
+      "find": {
+        "title": "Finding the camera on the network",
+        "body": "My board came with a static address, 192.168.1.188/24, and DHCP switched off. If your network uses a different range, the camera won't show up.",
+        "items": [
+          "The easiest way to find it is any ONVIF client: the camera answers ONVIF discovery and reports its address.",
+          "Web interface: http://<camera-address>/, user admin, the factory default password. Change it right away.",
+          "The address mode is under Configuration → Network → Basic: Static or DHCP."
+        ]
+      },
+      "streams": {
+        "title": "Video streams",
+        "code": [
+          "rtsp://<camera-address>:554/stream0   main, 2592×1944",
+          "rtsp://<camera-address>:554/stream1   sub, 704×576"
+        ],
+        "body": [
+          "Authentication is the usual kind, with the same login as the web interface. Both streams open in VLC. On my board the sub stream was H.265.",
+          "If VLC shows a black screen after you enter the password, stop the stream and start it again: frames that arrived while the password prompt was open count as late, and the player drops them."
+        ]
+      },
+      "phone": {
+        "title": "Plugging the camera straight into an Android phone",
+        "intro": "The chain is camera → cable → USB Ethernet adapter → phone. The phone gives the camera an address and plays the stream itself.",
+        "steps": [
+          "Switch the camera to DHCP while it is still on your normal network. With a static address it won't see the phone.",
+          "Plug the adapter into the phone and the camera into the adapter.",
+          "Settings → Network & internet → Hotspot & tethering: turn on Ethernet tethering.",
+          "Power-cycle the camera and give it 40 seconds.",
+          "Find the camera with a network scanner app and open the stream in VLC. Ordinary ONVIF apps may not find it over the cable, because Android doesn't send an app's multicast traffic onto a tethered Ethernet port."
+        ],
+        "adaptersIntro": "The adapter decides everything. On my phone (OnePlus 6, LineageOS, kernel 4.9):",
+        "adaptersHead": [
+          "Adapter",
+          "Result"
+        ],
+        "adapters": [
+          [
+            "SR9700 / DM9601 (USB ID 0fe6:9700, sold as “USB 2.0 10/100M”)",
+            "Doesn't work: the kernel has no driver for it"
+          ],
+          [
+            "Realtek RTL8153, newer chip revision",
+            "Doesn't work: the old kernel's driver doesn't recognise the chip"
+          ],
+          [
+            "Realtek RTL8152/8153, older revision",
+            "Works"
+          ]
+        ],
+        "adaptersAdvice": "On older phones the safest choice is an adapter with an ASIX AX88772 or an older RTL8152 chip. Look for the chip name in the listing: a nameless “USB 2.0 10/100” adapter is almost always an SR9700.",
+        "quirksTitle": "Two annoyances",
+        "quirks": [
+          "Ethernet tethering switches itself off whenever the link drops, so after a camera reboot or a replug you have to turn it on again.",
+          "Android picks a new subnet every time, so the camera's address changes. Find it by MAC address or by scanning, not by a remembered IP."
+        ]
+      },
+      "record": {
+        "title": "Recording the stream",
+        "intro": "Without re-encoding, exactly as the camera sends it:",
+        "code": "ffmpeg -rtsp_transport tcp -i \"rtsp://admin:PASSWORD@<camera-address>:554/stream0\" -c copy recording.mkv"
+      },
+      "security": {
+        "title": "Security",
+        "items": [
+          "The firmware gives out the stream addresses, password hash included, over ONVIF to anyone on the network without logging in. Changing the password doesn't fix this. Keep the camera on a trusted or isolated network and never expose it to the internet.",
+          "The firmware includes a P2P cloud service. If you don't need it, turn it off under Network → P2P."
+        ]
+      },
+      "missing": {
+        "title": "What's not covered",
+        "body": "Pins 1 and 2 are still unverified, and I haven't looked into the board's other connectors (USB, IOX, LED, R_CUT). If you have exact data, write to me and I'll add it.",
+        "contact": "Email me"
+      }
     }
   }
 }

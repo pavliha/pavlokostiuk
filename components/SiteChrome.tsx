@@ -13,7 +13,11 @@ const GLOBAL_NAV = [
   { key: "about", href: "/about", accent: false },
 ] as const
 
-const FOOTER_NAV = [...GLOBAL_NAV, { key: "contact", href: "/#contact", accent: false }] as const
+const FOOTER_NAV = [
+  ...GLOBAL_NAV,
+  { key: "guides", href: "/guides", accent: false },
+  { key: "contact", href: "/#contact", accent: false },
+] as const
 
 export const GlobalNav = ({ ctaHref }: { ctaHref: string }) => {
   const nav = useTranslations("nav")
