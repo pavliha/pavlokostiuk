@@ -10,45 +10,38 @@ import {
   Cable,
   CircleCheck,
   CircleDot,
-  CircleHelp,
   CirclePause,
-  Code,
   Download,
   EthernetPort,
-  FileX,
   Gauge,
-  Globe,
+  KeyRound,
+  LifeBuoy,
   Link2,
-  MonitorPlay,
   PackageOpen,
-  Radar,
-  RefreshCw,
+  Router,
   ShieldAlert,
   Smartphone,
-  Timer,
   TriangleAlert,
   Unplug,
   Usb,
-  Video,
   VideoOff,
   VolumeX,
   Zap,
 } from "lucide-react"
 
 import CamviewShotGrid from "@/components/CamviewShotGrid"
-import CodeBlock from "@/components/CodeBlock"
 import GuideHeading from "@/components/GuideHeading"
-import ScreenshotCard from "@/components/ScreenshotCard"
 import GuideProse from "@/components/GuideProse"
 import GuideTable from "@/components/GuideTable"
 import IconList from "@/components/IconList"
+import ScreenshotCard from "@/components/ScreenshotCard"
 import { GlobalFooter } from "@/components/SiteChrome"
 import SiteNav from "@/components/SiteNav"
 import StepList from "@/components/StepList"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { CAMERA_UI, CAMVIEW_SHOTS, MS350DH_PHOTOS } from "@/content/media"
-import { CAMVIEW, CAMVIEW_DOWNLOAD, EMAIL } from "@/content/site"
+import { CAMVIEW_DOWNLOAD, EMAIL } from "@/content/site"
 import { Link } from "@/i18n/navigation"
 import { locales, routing } from "@/i18n/routing"
 
@@ -94,17 +87,16 @@ export const generateMetadata = async ({
 
 const LIST = "space-y-4 max-w-2xl mb-8"
 const LIST_ITEM = "text-[1.0625rem] sm:text-lg leading-[1.6] text-foreground/90"
+const SUBHEADING = "mt-10 mb-4 text-xl font-semibold text-ink"
 
-const HERO_ICONS = [Cable, Timer, CircleDot, Code]
-const NEEDS_ICONS = [Zap, Cable, Gauge, Smartphone, Download]
-const PINOUT_NOTE_ICONS = [ArrowLeftRight, CircleCheck, Link2]
-const TRAP_ICONS = [TriangleAlert, TriangleAlert, TriangleAlert]
-const FIND_ICONS = [Radar, Globe]
+const HERO_ICONS = [Smartphone, CircleDot, CircleCheck]
+const NEEDS_ICONS = [Zap, Cable, Smartphone, Usb, Download, Gauge]
+const WIRING_NOTE_ICONS = [Link2, ArrowLeftRight]
+const WARNING_ICONS = [TriangleAlert]
 const PROBLEM_ICONS = [Usb, EthernetPort, VideoOff]
-const LIMIT_ICONS = [VolumeX, CirclePause, Unplug, FileX]
-const QUIRK_ICONS = [Unplug, RefreshCw]
-const SECURITY_ICONS = [ShieldAlert]
-const PINOUT_STATUSES = ["unknown", "unknown", "ok", "ok", "ok", "ok", "ok", "ok"] as const
+const LIMIT_ICONS = [VolumeX, CirclePause, Unplug]
+const SECURITY_ICONS = [KeyRound, ShieldAlert]
+const WIRING_STATUSES = ["no", "no", "ok", "ok", "ok", "ok", "ok", "ok"] as const
 const ADAPTER_STATUSES = ["ok", "unknown", "no", "no"] as const
 
 const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) => {
@@ -156,7 +148,7 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
                 itemClassName="text-base sm:text-[1.0625rem] text-ink leading-[1.5] font-medium"
                 iconClassName="text-primary"
               />
-              <div className="flex items-center gap-3 mb-6 flex-wrap">
+              <div className="flex items-center gap-3 flex-wrap">
                 <Button asChild size="lg" className="rounded-xl">
                   <a href={CAMVIEW_DOWNLOAD} target="_blank" rel="noopener noreferrer">
                     <Download />
@@ -164,10 +156,9 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
                   </a>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="rounded-xl">
-                  <a href="#pinout">{t("hero.pinout")}</a>
+                  <a href="#wiring">{t("hero.wiring")}</a>
                 </Button>
               </div>
-              <p className="text-sm text-muted-foreground leading-relaxed">{t("hero.tested")}</p>
             </div>
             <figure>
               <Image
@@ -194,40 +185,26 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
                 src={MS350DH_PHOTOS.boardSide.src}
                 width={MS350DH_PHOTOS.boardSide.width}
                 height={MS350DH_PHOTOS.boardSide.height}
-                alt={t("needs.photo.alt")}
-                title={t("needs.photo.title")}
-                body={t("needs.photo.body")}
+                {...m.needs.photo}
               />
             </div>
           </section>
 
-          <section id="pinout" className="scroll-mt-20">
+          <section id="wiring" className="scroll-mt-20">
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
-              <GuideHeading icon={Cable} title={t("pinout.title")} />
-              <GuideProse>{t("pinout.orientation")}</GuideProse>
+              <GuideHeading icon={Cable} title={t("wiring.title")} />
+              <GuideProse>{t("wiring.intro")}</GuideProse>
               <div className="mb-8">
                 <ScreenshotCard
-                  src={MS350DH_PHOTOS.boardTop.src}
-                  width={MS350DH_PHOTOS.boardTop.width}
-                  height={MS350DH_PHOTOS.boardTop.height}
-                  alt={t("pinout.photo.alt")}
-                  title={t("pinout.photo.title")}
-                  body={t("pinout.photo.body")}
+                  src={MS350DH_PHOTOS.pinout.src}
+                  width={MS350DH_PHOTOS.pinout.width}
+                  height={MS350DH_PHOTOS.pinout.height}
+                  {...m.wiring.photo}
                 />
               </div>
-              <GuideTable head={m.pinout.head} rows={m.pinout.rows} statuses={PINOUT_STATUSES} />
-              <IconList items={m.pinout.notes} icons={PINOUT_NOTE_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-primary" />
-            </div>
-          </section>
-
-          <section id="check" className="scroll-mt-20">
-            <Separator />
-            <div className="py-16 px-6 max-w-3xl mx-auto">
-              <GuideHeading icon={Gauge} title={t("check.title")} />
-              <GuideProse>{t("check.intro")}</GuideProse>
-              <IconList items={m.check.traps} icons={TRAP_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-destructive" />
-              <GuideProse>{t("check.result")}</GuideProse>
+              <GuideTable head={m.wiring.head} rows={m.wiring.rows} statuses={WIRING_STATUSES} />
+              <IconList items={m.wiring.notes} icons={WIRING_NOTE_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-primary" />
             </div>
           </section>
 
@@ -235,38 +212,37 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
               <GuideHeading icon={Zap} title={t("power.title")} />
+              <IconList
+                items={[m.power.warning]}
+                icons={WARNING_ICONS}
+                className={LIST}
+                itemClassName={`${LIST_ITEM} font-medium`}
+                iconClassName="text-destructive"
+              />
               <StepList items={m.power.steps} />
             </div>
           </section>
 
-          <section id="find" className="scroll-mt-20">
+          <section id="dhcp" className="scroll-mt-20">
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
-              <GuideHeading icon={Radar} title={t("find.title")} />
-              <GuideProse>{t("find.body")}</GuideProse>
-              <IconList items={m.find.items} icons={FIND_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-primary" />
-              <div className="grid gap-6">
-                <div className="max-w-sm">
-                  <ScreenshotCard src={CAMERA_UI.login.src} width={CAMERA_UI.login.width} height={CAMERA_UI.login.height} {...m.find.shots.login} />
-                </div>
-                <ScreenshotCard src={CAMERA_UI.basic.src} width={CAMERA_UI.basic.width} height={CAMERA_UI.basic.height} {...m.find.shots.basic} />
-                <ScreenshotCard src={CAMERA_UI.version.src} width={CAMERA_UI.version.width} height={CAMERA_UI.version.height} {...m.find.shots.version} />
+              <GuideHeading icon={Router} title={t("dhcp.title")} />
+              <GuideProse>{t("dhcp.intro")}</GuideProse>
+              <StepList items={m.dhcp.steps} />
+              <div className="grid gap-6 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-start">
+                <ScreenshotCard
+                  src={CAMERA_UI.login.src}
+                  width={CAMERA_UI.login.width}
+                  height={CAMERA_UI.login.height}
+                  {...m.dhcp.shots.login}
+                />
+                <ScreenshotCard
+                  src={CAMERA_UI.basic.src}
+                  width={CAMERA_UI.basic.width}
+                  height={CAMERA_UI.basic.height}
+                  {...m.dhcp.shots.basic}
+                />
               </div>
-            </div>
-          </section>
-
-          <section id="streams" className="scroll-mt-20">
-            <Separator />
-            <div className="py-16 px-6 max-w-3xl mx-auto">
-              <GuideHeading icon={Video} title={t("streams.title")} />
-              <CodeBlock lines={m.streams.code} />
-              {m.streams.body.map((paragraph) => (
-                <GuideProse key={paragraph}>{paragraph}</GuideProse>
-              ))}
-              <div className="mb-8">
-                <ScreenshotCard src={CAMERA_UI.video.src} width={CAMERA_UI.video.width} height={CAMERA_UI.video.height} {...m.streams.shot} />
-              </div>
-              <GuideProse>{t("streams.keyframe")}</GuideProse>
             </div>
           </section>
 
@@ -285,21 +261,14 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
             <div className="pt-16 pb-10 px-6 max-w-3xl mx-auto">
               <GuideHeading icon={Smartphone} title={t("app.title")} />
               <GuideProse>{t("app.intro")}</GuideProse>
-              <div className="mb-6 flex flex-wrap gap-3">
-                <Button asChild size="lg" className="rounded-xl">
-                  <a href={CAMVIEW_DOWNLOAD} target="_blank" rel="noopener noreferrer">
-                    <Download />
-                    {t("app.download")}
-                  </a>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="rounded-xl">
-                  <a href={CAMVIEW} target="_blank" rel="noopener noreferrer">
-                    {t("app.source")}
-                  </a>
-                </Button>
-              </div>
+              <Button asChild size="lg" className="mb-6 rounded-xl">
+                <a href={CAMVIEW_DOWNLOAD} target="_blank" rel="noopener noreferrer">
+                  <Download />
+                  {t("app.download")}
+                </a>
+              </Button>
               <GuideProse>{t("app.requirements")}</GuideProse>
-              <h3 className="mt-10 mb-4 text-xl font-semibold text-ink">{t("app.setupTitle")}</h3>
+              <h3 className={SUBHEADING}>{t("app.setupTitle")}</h3>
               <StepList items={m.app.steps} />
             </div>
             <div className="px-6 max-w-5xl mx-auto">
@@ -308,32 +277,20 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
             <div className="pt-6 pb-16 px-6 max-w-3xl mx-auto">
               <CamviewShotGrid shots={CAMVIEW_SHOTS.landscape} className="mb-6" />
               <CamviewShotGrid shots={CAMVIEW_SHOTS.notification} className="mb-10 max-w-md" />
-              <h3 className="mt-10 mb-4 text-xl font-semibold text-ink">{t("app.problemsTitle")}</h3>
+              <h3 className={SUBHEADING}>{t("app.problemsTitle")}</h3>
               <GuideProse>{t("app.problemsIntro")}</GuideProse>
               <IconList items={m.app.problems} icons={PROBLEM_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-primary" />
-              <CamviewShotGrid shots={CAMVIEW_SHOTS.problems} className="mb-10" />
-              <h3 className="mt-10 mb-4 text-xl font-semibold text-ink">{t("app.limitsTitle")}</h3>
+              <div className="mb-10 grid gap-6">
+                <CamviewShotGrid shots={CAMVIEW_SHOTS.problems} className="grid-cols-1" />
+                <ScreenshotCard
+                  src={CAMERA_UI.video.src}
+                  width={CAMERA_UI.video.width}
+                  height={CAMERA_UI.video.height}
+                  {...m.app.tip}
+                />
+              </div>
+              <h3 className={SUBHEADING}>{t("app.limitsTitle")}</h3>
               <IconList items={m.app.limits} icons={LIMIT_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-muted-foreground" />
-            </div>
-          </section>
-
-          <section id="phone" className="scroll-mt-20">
-            <Separator />
-            <div className="py-16 px-6 max-w-3xl mx-auto">
-              <GuideHeading icon={MonitorPlay} title={t("phone.title")} />
-              <GuideProse>{t("phone.intro")}</GuideProse>
-              <StepList items={m.phone.steps} />
-              <h3 className="mt-10 mb-4 text-xl font-semibold text-ink">{t("phone.quirksTitle")}</h3>
-              <IconList items={m.phone.quirks} icons={QUIRK_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-primary" />
-            </div>
-          </section>
-
-          <section id="record" className="scroll-mt-20">
-            <Separator />
-            <div className="py-16 px-6 max-w-3xl mx-auto">
-              <GuideHeading icon={CircleDot} title={t("record.title")} />
-              <GuideProse>{t("record.intro")}</GuideProse>
-              <CodeBlock lines={[m.record.code]} />
             </div>
           </section>
 
@@ -342,25 +299,19 @@ const Ms350dhGuidePage = ({ params }: { params: Promise<{ locale: string }> }) =
             <div className="py-16 px-6 max-w-3xl mx-auto">
               <GuideHeading icon={ShieldAlert} title={t("security.title")} />
               <IconList items={m.security.items} icons={SECURITY_ICONS} className={LIST} itemClassName={LIST_ITEM} iconClassName="text-destructive" />
-              <div className="grid gap-6">
-                <ScreenshotCard src={CAMERA_UI.ports.src} width={CAMERA_UI.ports.width} height={CAMERA_UI.ports.height} {...m.security.shots.ports} />
-                <ScreenshotCard src={CAMERA_UI.p2p.src} width={CAMERA_UI.p2p.width} height={CAMERA_UI.p2p.height} {...m.security.shots.p2p} />
-              </div>
+              <ScreenshotCard
+                src={CAMERA_UI.p2p.src}
+                width={CAMERA_UI.p2p.width}
+                height={CAMERA_UI.p2p.height}
+                {...m.security.shot}
+              />
             </div>
           </section>
 
-          <section id="missing" className="scroll-mt-20">
+          <section id="help" className="scroll-mt-20">
             <Separator />
             <div className="py-16 px-6 max-w-3xl mx-auto">
-              <GuideHeading icon={CircleHelp} title={t("missing.title")} />
-              <GuideProse>{t("missing.body")}</GuideProse>
-            </div>
-          </section>
-
-          <section id="get" className="scroll-mt-20">
-            <Separator />
-            <div className="py-16 px-6 max-w-3xl mx-auto">
-              <GuideHeading icon={Download} title={t("cta.title")} />
+              <GuideHeading icon={LifeBuoy} title={t("cta.title")} />
               <GuideProse>{t("cta.body")}</GuideProse>
               <div className="flex flex-wrap gap-3">
                 <Button asChild size="lg" className="rounded-xl">

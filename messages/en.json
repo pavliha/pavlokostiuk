@@ -1190,309 +1190,240 @@
     "back": "All guides",
     "ms350dh": {
       "meta": {
-        "title": "MS350DH-USB pinout, setup and live video on an Android phone",
-        "description": "Measured pinout for the MS350DH-USB 5 MP camera board, a safe first power-up, and a free app to watch and record it on an Android phone over one cable."
+        "title": "MS350DH-USB camera: wiring and live video on an Android phone",
+        "description": "How to wire the MS350DH-USB camera board, power it up safely, and watch and record it on an Android phone over one cable with the free CamView app."
       },
       "card": {
         "title": "MS350DH-USB camera board",
-        "summary": "Measured pinout, a safe first power-up, and live 5 MP video on an Android phone over one cable."
+        "summary": "Wiring, first power-up and live video on an Android phone over one cable."
       },
       "hero": {
-        "kicker": "Hardware guide",
-        "title": "MS350DH-USB: the measured pinout, and live 5 MP video on your phone",
-        "intro": "The MS350DH-USB is a common 38×38 mm, 5 MP IP camera board from Shenzhen Zhongxi Security (NIHON brand). Its datasheet skips the connector pinout, and one wrong wire puts 12 V where it doesn't belong. Here's the pinout I measured on a working board, and a free app that shows the camera on an Android phone over a single cable: no router, no Wi-Fi, no laptop.",
+        "kicker": "Setup guide",
+        "title": "MS350DH-USB: wire it, plug it into your phone, watch it live",
+        "intro": "Connect the camera board to an Android phone with one cable and watch or record it in the free CamView app. No router, no Wi-Fi.",
         "points": [
-          "8-pin PWR NET pinout, checked with a multimeter and a working link",
-          "2592×1944 at 25 fps on the phone, decoded in about 20 ms",
-          "Records MP4 without re-encoding, and keeps recording in the background",
-          "Free and open source"
+          "Live picture on your phone",
+          "Records video to the phone, even when you leave the app",
+          "Nothing to set up after the first time"
         ],
         "download": "Get CamView for Android",
-        "pinout": "Jump to the pinout",
-        "imageAlt": "My bench: the MS350DH-USB board on its harness, an Ethernet cable into a USB-C adapter, and a phone in landscape showing the camera's live picture in CamView",
-        "imageCaption": "The whole chain on my bench: camera → Ethernet cable → USB-C adapter → phone running CamView.",
-        "tested": "Tested on one board with firmware V3.3.1.8 (June 2024). Other board or firmware revisions may differ, so don't skip the multimeter checks."
+        "wiring": "Jump to the wiring",
+        "imageCaption": "Camera → Ethernet cable → USB-C adapter → phone running CamView.",
+        "imageAlt": "My bench: the MS350DH-USB board on its harness, an Ethernet cable into a USB-C adapter, and a phone in landscape showing the camera's live picture in CamView"
       },
       "needs": {
         "title": "What you need",
         "items": [
-          "A 12 V power supply. The board draws up to 2 W.",
-          "A harness with an 8-pin plug for the PWR NET connector and an RJ45 socket.",
-          "A multimeter.",
-          "An Android 10 or newer phone and a USB Ethernet adapter with a supported chip (see below).",
-          "The free CamView app, or any RTSP player such as VLC."
+          "A 12 V power supply. The board uses up to 2 W.",
+          "A cable with the 8-pin plug for the board and an RJ45 socket.",
+          "An Android phone with Android 10 or newer.",
+          "A USB Ethernet adapter that works with your phone (see below).",
+          "The free CamView app.",
+          "A multimeter, to check the power wires once."
         ],
         "photo": {
           "alt": "The MS350DH-USB camera board with its lens and an 8-wire harness, seen from the side",
-          "title": "The board on its harness",
-          "body": "The MS350DH-USB with its lens and the 8-wire harness. The white connectors are on the back of the board."
+          "title": "The camera board",
+          "body": "The board with its lens and the 8-wire cable."
         }
       },
-      "pinout": {
-        "title": "PWR NET connector pinout",
-        "orientation": "Count the pins left to right with the PWR NET connector on the top edge: pin 1 is next to the corner mounting hole, pin 8 next to the power regulators.",
+      "wiring": {
+        "title": "Wiring",
+        "intro": "You only need the 8-pin connector labelled PWR NET. Turn the board so PWR NET is on the top edge: pin 1 is on the left, next to the corner hole.",
+        "photo": {
+          "alt": "The back of the MS350DH-USB board with the PWR NET connector on the top edge and its pins numbered 1 to 8",
+          "title": "PWR NET, pins 1 to 8",
+          "body": "Grey: leave free. Blue: Ethernet pair A. Green: Ethernet pair B. Black: ground. Red: +12 V."
+        },
         "head": [
           "Pin",
-          "Function",
-          "Status"
+          "Connect to"
         ],
         "rows": [
           [
             "1",
-            "Probably the link/activity LED output",
-            "Unverified, left unconnected"
+            "Nothing"
           ],
           [
             "2",
-            "Probably the link/activity LED output",
-            "Unverified, left unconnected"
+            "Nothing"
           ],
           [
             "3",
-            "Ethernet, pair A",
-            "Confirmed"
+            "Ethernet, pair A"
           ],
           [
             "4",
-            "Ethernet, pair A",
-            "Confirmed"
+            "Ethernet, pair A"
           ],
           [
             "5",
-            "Ethernet, pair B",
-            "Confirmed"
+            "Ethernet, pair B"
           ],
           [
             "6",
-            "Ethernet, pair B",
-            "Confirmed"
+            "Ethernet, pair B"
           ],
           [
             "7",
-            "Ground",
-            "Confirmed"
+            "Power minus (ground)"
           ],
           [
             "8",
-            "+12 V",
-            "Confirmed"
+            "Power plus (+12 V)"
           ]
         ],
         "notes": [
-          "I didn't work out which pair transmits and which receives: the 100 Mbit link came up straight away, because modern ports detect the direction themselves. No link? Swap the two pairs.",
-          "Polarity inside a pair doesn't matter at 100 Mbit.",
-          "In a ready-made harness, the wires twisted around each other are the pairs. Keep them together."
-        ],
-        "photo": {
-          "alt": "The MS350DH-USB from the lens side, with the PWR NET label along the top edge and copper-ringed mounting holes in the corners",
-          "title": "The board from the lens side",
-          "body": "The PWR NET label runs along the top edge, and the harness plugs in on the back, so find pin 1 by the landmarks above: the corner mounting hole and the power regulators."
-        }
-      },
-      "check": {
-        "title": "Checking it yourself",
-        "intro": "Confirm ground and +12 V before applying power. The only way to kill the board is 12 V on the wrong pin; Ethernet mistakes are harmless. These three traps cost me the most time:",
-        "traps": [
-          "The mounting holes are not ground. On this board they connect to nothing, so measure between the connector's pins instead.",
-          "A cheap multimeter lies at low resistance. Touch the probes together: if it reads 10–15 Ω instead of zero, that is the leads, so subtract it. If the reading drifts, replace the battery first.",
-          "The Ethernet pins read almost zero ohms to ground. They run into transformer windings, so pins 3–6 show about 0 Ω to pin 7, and a beep doesn't mean ground. The usual rule of about 100 Ω across a pair doesn't apply here."
-        ],
-        "result": "What you should end up with: pins 3–7 joined at about 0 Ω, and pins 1, 2 and 8 isolated from them. Pin 8 sits by the regulators and is the power input; pin 7 next to it is ground."
+          "The two wires twisted together in the cable are one pair.",
+          "No network link? Swap pair A and pair B."
+        ]
       },
       "power": {
         "title": "First power-up",
+        "warning": "12 V on the wrong pin is the only way to kill the board. Check before you switch on.",
         "steps": [
-          "Check the power supply's polarity with the multimeter.",
-          "Minus to pin 7, plus to pin 8. Nothing else connected.",
-          "Within a few seconds the IR-cut filter clicks and the board gets slightly warm.",
-          "Connect Ethernet. The first time, use a router or switch rather than plugging straight into a laptop."
+          "Check the power supply's plus and minus with the multimeter.",
+          "Connect minus to pin 7 and plus to pin 8. Nothing else yet.",
+          "Switch on. Within a few seconds the board clicks and gets slightly warm. That's normal.",
+          "Now connect the Ethernet wires."
         ]
       },
-      "find": {
-        "title": "Finding the camera on the network",
-        "body": "My board came with a static address, 192.168.1.188/24, and DHCP switched off. If your network uses a different range, the camera won't show up.",
-        "items": [
-          "The easiest way to find it is any ONVIF client: the camera answers ONVIF discovery and reports its address.",
-          "Web interface: http://<camera-address>/, user admin, the factory default password. Change it right away."
+      "dhcp": {
+        "title": "Set the camera to DHCP (once)",
+        "intro": "Out of the box the camera has a fixed address, 192.168.1.188, so the phone can't reach it. Change that once from a computer:",
+        "steps": [
+          "Plug the camera into your router.",
+          "Open http://192.168.1.188 in a browser. If your router doesn't use 192.168.1.x addresses, give your computer the address 192.168.1.100 for this step.",
+          "Log in as admin with the factory password, and change the password.",
+          "Open Configuration → Network → Basic, set Mode to DHCP and press Save."
         ],
         "shots": {
           "login": {
             "alt": "The camera's web login page with Username and Password fields",
-            "title": "http://<camera-address>/",
-            "body": "The camera's own login page. User admin, then the factory default password; change it right away."
+            "title": "Log in",
+            "body": "User admin, then the factory password."
           },
           "basic": {
             "alt": "Camera web interface, Configuration → Network → Basic, with Mode set to DHCP and the address fields filled in by DHCP",
             "title": "Configuration → Network → Basic",
-            "body": "Mode switches between a fixed address and DHCP. Pick DHCP and press Save, and the camera takes its address from your router or the phone. Mine is already on DHCP here."
-          },
-          "version": {
-            "alt": "Camera web interface, Information → Version, showing firmware MS350DH_V0-A-H5 V3.3.1.8 build 2024-06-21",
-            "title": "Information → Version",
-            "body": "Your firmware version is here. This guide was tested on V3.3.1.8; on another version, check the pinout with a multimeter before you trust it."
+            "body": "Set Mode to DHCP and press Save."
           }
         }
       },
-      "streams": {
-        "title": "Video streams",
-        "code": [
-          "rtsp://<camera-address>:554/stream0   main, 2592×1944",
-          "rtsp://<camera-address>:554/stream1   sub, 704×576"
-        ],
-        "body": [
-          "Authentication is the usual kind, with the same login as the web interface. Both streams open in VLC. On my board the sub stream was H.265.",
-          "If VLC shows a black screen after you enter the password, stop the stream and start it again: frames that arrived while the password prompt was open count as late, and the player drops them."
-        ],
-        "shot": {
-          "alt": "Camera web interface, Configuration → Camera → Video, main stream set to H265, 2592X1944, 25 fps, VBR, 4000 kbps, Frame Interval 100",
-          "title": "Configuration → Camera → Video",
-          "body": "The main stream as it ships: H.265, 2592×1944, 25 fps, about 4 Mbit/s. The sub stream on the same page is D1 (704×576) at 500 kbit/s."
-        },
-        "keyframe": "Frame Interval is the gap between key frames, counted in frames. At 100 and 25 fps that's one every 4 seconds, and a player can only start on a key frame: CamView's picture and every recording begin on one, so they can take up to 4 seconds to appear. Set it to 25 for one key frame a second, at the cost of a little more bandwidth or a slightly softer picture."
-      },
       "adapters": {
-        "title": "Choosing a USB Ethernet adapter",
-        "intro": "The adapter decides everything: the phone's kernel needs a driver for its chip, or no network ever appears. On my phone (OnePlus 6, LineageOS, kernel 4.9):",
+        "title": "Which USB Ethernet adapter to buy",
+        "intro": "The phone needs a driver for the adapter's chip. Tested on a OnePlus 6:",
         "head": [
-          "Adapter",
+          "Adapter chip",
           "Result"
         ],
         "rows": [
           [
-            "Realtek RTL8152 (USB ID 0bda:8152)",
+            "Realtek RTL8152",
             "Works"
           ],
           [
             "ASIX AX88179 or AX88772",
-            "Not tested yet, but the kernel has drivers for both"
+            "Should work, not tested yet"
           ],
           [
-            "Realtek RTL8153B (USB ID 0bda:8153, sold as “USB 10/100/1000 LAN”)",
-            "Doesn't work: the old kernel's driver doesn't recognise the chip (“Unknown version 0x6010”)"
+            "Realtek RTL8153B, often sold as “USB 10/100/1000 LAN”",
+            "Doesn't work"
           ],
           [
-            "SR9700 (USB ID 0fe6:9700, sold as “USB 2.0 10/100M”)",
-            "Doesn't work: the kernel has no driver for it"
+            "SR9700, often sold as “USB 2.0 10/100M”",
+            "Doesn't work"
           ]
         ],
-        "advice": "Buy by chip name, not by brand. An ASIX chip is the safest choice. Avoid listings that only say RTL8153: the older chip that works and the newer RTL8153B that doesn't share one USB ID, so you can't tell them apart until you plug one in. A nameless “USB 2.0 10/100” adapter is almost always an SR9700. CamView names the chip when the phone can't drive it."
+        "advice": "Look for the chip name in the listing. If the phone can't use your adapter, CamView tells you."
       },
       "app": {
-        "title": "Live video on your phone with CamView",
-        "intro": "Plug the adapter into the phone and CamView does the rest. It turns on Ethernet tethering, finds the camera on the cable and plays the 5 MP stream, decoded in about 20 ms. Recording saves the camera's own H.265 or H.264 into an MP4 without re-encoding, and keeps going when you leave the app. After a replug it turns tethering back on and finds the camera again, so you skip both annoyances of the manual method below. I wrote it for this camera; it's free and open source.",
+        "title": "Watch and record with CamView",
+        "intro": "Plug in the adapter and CamView finds the camera and shows the picture.",
         "download": "Download CamView",
-        "source": "Source code",
-        "requirements": "Needs Android 10 or newer. CamView isn't on Google Play: download the APK from GitHub and let your browser or file manager install it when Android asks. Tested on a OnePlus 6 with LineageOS (Android 15).",
+        "requirements": "Android 10 or newer. CamView isn't on Google Play: download the APK and allow the install when Android asks.",
         "setupTitle": "First connection",
         "steps": [
-          "Switch the camera to DHCP while it is still on your normal network (Configuration → Network → Basic).",
-          "Plug the adapter into the phone and the camera cable into the adapter, then power the camera. Open CamView (Android may also offer to open it as soon as it sees the adapter).",
-          "The first time, CamView offers to turn on Ethernet tethering for you. Tap “Allow”, give CamView permission to modify system settings, then come back. Prefer to do it yourself? Tap “Do it myself” and turn on Ethernet tethering in Settings.",
-          "Within a few seconds CamView finds the camera and asks for its password. Type it and press Go on the keyboard. The app remembers it, so from then on the video starts by itself."
+          "Plug the adapter into the phone, the camera cable into the adapter, and power the camera.",
+          "Open CamView. The first time, tap Allow so it can turn on Ethernet tethering for you.",
+          "Type the camera password and tap Go. From then on the picture starts by itself."
         ],
         "shots": {
           "password": {
             "alt": "CamView asking for the camera password, with MS350DH found at 192.168.23.29",
             "title": "Password",
-            "body": "The only question CamView asks. The keyboard is already open, and Go on it connects straight away."
+            "body": "Type it once. CamView remembers it."
           },
           "recording": {
             "alt": "CamView while recording, with a red REC 00:05 timer at the top and a stop button",
             "title": "Recording",
-            "body": "The red button records the camera's own H.265 or H.264 into an MP4 without re-encoding, so no quality is lost. The timer sits next to LIVE, above the stream details: codec, resolution, frame rate, bitrate and decoding delay."
+            "body": "Tap the red button to record. The timer shows at the top."
           },
           "saved": {
             "alt": "CamView after a recording, with the message Saved to Movies/CamView and a thumbnail of the last recording",
             "title": "Saved",
-            "body": "Recordings go to Movies/CamView on the phone. The thumbnail next to the button opens the last one."
+            "body": "Videos go to Movies/CamView. Tap the thumbnail to watch the last one."
           },
           "settings": {
             "alt": "CamView camera settings with address, stream and user fields and the Find cameras, Connect and Disconnect buttons",
             "title": "Settings",
-            "body": "The gear opens the camera's address, stream and user. Use /stream1 for the 704×576 sub stream. Find cameras searches the cable again; Disconnect stops the video until you connect again."
+            "body": "The gear opens the camera address, stream and user. /stream1 is a lighter, lower-quality stream."
           },
           "wrongPassword": {
             "alt": "CamView with a red password field and the message The camera rejected this password",
             "title": "Wrong password",
-            "body": "The field turns red and your text stays selected, so you can type straight over it. The eye button shows what you typed."
+            "body": "The field turns red. Type the password again."
           },
           "landscape": {
             "alt": "CamView in landscape, with the video in the middle and the record button at the right edge",
             "title": "Landscape",
-            "body": "Turn the phone and the record button moves to the right edge, under your thumb, like in a camera app. Tap the picture to hide the controls."
+            "body": "Turn the phone for a bigger picture. The record button moves to the right edge."
           },
           "notification": {
             "alt": "CamView notification in Android: Recording, MS350DH, with a Stop recording button",
             "title": "Recording in the background",
-            "body": "Recording keeps going when you switch apps or lock the screen. The notification shows how long it has been recording and lets you stop it. If a recording ends while you're away, another notification opens the file."
+            "body": "Recording keeps going when you leave the app. Stop it from the notification."
           },
           "unsupported": {
             "alt": "CamView message: This adapter won't work on this phone. It uses a CoreChips SR9700 chip (0fe6:9700), and this phone has no driver for it.",
             "title": "Unsupported adapter",
-            "body": "If the phone has no driver for the adapter's chip, CamView says so and names the chip instead of searching forever."
+            "body": "If the phone can't use your adapter, CamView says so and names the chip."
           }
         },
-        "problemsTitle": "When it doesn't connect",
-        "problemsIntro": "CamView keeps searching in the background and connects by itself once the problem is fixed. If there's still no camera after about 15 seconds, it tells you what's missing:",
+        "problemsTitle": "If it doesn't connect",
+        "problemsIntro": "CamView keeps trying and tells you what's wrong:",
         "problems": [
-          "“No camera found”: the phone sees no adapter. Plug the adapter into the phone and the camera cable into the adapter.",
-          "“The adapter has no network”: Ethernet tethering is off. Turn it on; if that doesn't help, the phone can't drive this adapter (see the table above).",
-          "“The camera isn't answering”: the network on the cable is up, but no camera replied. Check the camera's power and cable, and that it is set to DHCP."
+          "“No camera found”: plug the adapter into the phone and the camera cable into the adapter.",
+          "“The adapter has no network”: turn on Ethernet tethering, or try another adapter.",
+          "“The camera isn't answering”: check the camera's power and cable, and that it's set to DHCP."
         ],
-        "limitsTitle": "What it doesn't do yet",
+        "tip": {
+          "alt": "Camera web interface, Configuration → Camera → Video, main stream set to H265, 2592X1944, 25 fps, VBR, 4000 kbps, Frame Interval 100",
+          "title": "Picture slow to appear?",
+          "body": "In the camera's web page, Configuration → Camera → Video, set Frame Interval to 25 and press Save. Out of the box the picture can take up to 4 seconds to appear."
+        },
+        "limitsTitle": "Good to know",
         "limits": [
           "There's no sound.",
-          "Live view pauses while the app is in the background; recording doesn't.",
-          "If the cable drops, everything recorded up to then is saved, but recording doesn't resume after the app reconnects.",
-          "If the phone kills the app in the middle of a recording, the file is lost."
+          "Live view pauses when you leave the app; recording keeps going.",
+          "If the cable comes out, the video so far is saved, but recording stops."
         ]
-      },
-      "phone": {
-        "title": "Without the app: VLC on the phone",
-        "intro": "The same chain works without CamView: camera → cable → USB Ethernet adapter → phone. The phone gives the camera an address and an RTSP player shows the stream.",
-        "steps": [
-          "Switch the camera to DHCP while it is still on your normal network. With a static address it won't see the phone.",
-          "Plug the adapter into the phone and the camera into the adapter.",
-          "Settings → Network & internet → Hotspot & tethering: turn on Ethernet tethering.",
-          "Power-cycle the camera and give it 40 seconds.",
-          "Find the camera with a network scanner app and open the stream in VLC. Ordinary ONVIF apps may not find it over the cable, because Android doesn't send an app's multicast traffic onto a tethered Ethernet port."
-        ],
-        "quirksTitle": "Two annoyances",
-        "quirks": [
-          "Ethernet tethering switches itself off whenever the link drops, so after a camera reboot or a replug you have to turn it on again.",
-          "Android picks a new subnet every time, so the camera's address changes. Find it by MAC address or by scanning, not by a remembered IP."
-        ]
-      },
-      "record": {
-        "title": "Recording the stream",
-        "intro": "Without re-encoding, exactly as the camera sends it:",
-        "code": "ffmpeg -rtsp_transport tcp -i \"rtsp://admin:PASSWORD@<camera-address>:554/stream0\" -c copy recording.mkv"
       },
       "security": {
-        "title": "Security",
+        "title": "Safety",
         "items": [
-          "The firmware gives out the stream addresses, password hash included, over ONVIF to anyone on the network without logging in. Changing the password doesn't fix this. Keep the camera on a trusted or isolated network and never expose it to the internet."
+          "Change the factory password.",
+          "Don't connect the camera to the internet or a network you don't trust: it hands out its video address and password hash to anyone on the network."
         ],
-        "shots": {
-          "ports": {
-            "alt": "Camera web interface, Network → Service Ports, with Onvif Authentication unticked and RTSP authentication on port 554",
-            "title": "Network → Service Ports",
-            "body": "Onvif Authentication is unticked out of the box, which is why ONVIF answers without a login. I haven't tested whether ticking it stops the leak above. RTSP on port 554 does ask for the password."
-          },
-          "p2p": {
-            "alt": "Camera web interface, Network → P2P, with Enable unticked",
-            "title": "Network → P2P",
-            "body": "The P2P cloud service. If you don't need it, untick Enable and press Save; it's off on my board."
-          }
+        "shot": {
+          "alt": "Camera web interface, Network → P2P, with Enable unticked",
+          "title": "Network → P2P",
+          "body": "Untick Enable and press Save to turn off the cloud service if you don't use it."
         }
       },
-      "missing": {
-        "title": "What's not covered",
-        "body": "Pins 1 and 2 are still unverified, and I haven't looked into the board's other connectors (USB, IOX, LED, R_CUT). If you have exact data, write to me and I'll add it."
-      },
       "cta": {
-        "title": "Got an MS350DH-USB on your bench?",
-        "body": "Download CamView and the camera can be live on your phone in a few minutes. Something on your board doesn't match this guide? Write to me and I'll add it.",
+        "title": "Need help?",
+        "body": "Write to me and I'll help you get it running.",
         "download": "Get CamView for Android",
         "email": "Email me"
       }

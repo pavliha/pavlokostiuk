@@ -47,15 +47,13 @@ export const DRONE_SHOTS = {
 export const MS350DH_PHOTOS = {
   setup: shot("setup", "camview-bench-setup.webp", 1600, 1200),
   boardSide: shot("boardSide", "camview-bench-board-side.webp", 1200, 589),
-  boardTop: shot("boardTop", "camview-bench-board-top.webp", 1200, 991),
+  pinout: shot("pinout", "camview-bench-pinout.webp", 1200, 692),
 } as const
 
 export const CAMERA_UI = {
   login: shot("login", "camera-ui-login.webp", 820, 740),
   basic: shot("basic", "camera-ui-network-basic.webp", 1520, 980),
-  version: shot("version", "camera-ui-version.webp", 1244, 290),
   video: shot("video", "camera-ui-video.webp", 1440, 720),
-  ports: shot("ports", "camera-ui-service-ports.webp", 1520, 1320),
   p2p: shot("p2p", "camera-ui-p2p.webp", 1560, 460),
 } as const
 
