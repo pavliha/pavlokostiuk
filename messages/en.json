@@ -1427,6 +1427,255 @@
         "download": "Get CamView for Android",
         "email": "Email me"
       }
+    },
+    "vision-rv1126": {
+      "meta": {
+        "title": "Vision RV1126: a 39.5 mm onboard computer for FPV aircraft",
+        "description": "Renders, an interactive 3D model, specifications, connectors and known issues of a 39.5 mm Rockchip RV1126 onboard computer for FPV aircraft. A design study, not built yet."
+      },
+      "card": {
+        "title": "Vision RV1126 onboard computer",
+        "summary": "A 39.5 mm, 8-layer RV1126 board for FPV aircraft: 3D model, specifications and known weak points. Not built yet."
+      },
+      "hero": {
+        "kicker": "Design study",
+        "title": "Vision RV1126: a 39.5 mm onboard computer for FPV aircraft",
+        "intro": "An 8-layer board built around the Rockchip RV1126: two camera inputs, hardware video encoding, analog video out, IMU and barometer. This page shows the design; the design files are not published.",
+        "warning": "Unbuilt and untested. No board has been manufactured yet.",
+        "model": "See the 3D model",
+        "issues": "Known issues",
+        "imageCaption": "A render from the KiCad layout, not a photo.",
+        "imageAlt": "Rendered view of the assembled Vision RV1126 board"
+      },
+      "model": {
+        "title": "3D model",
+        "intro": "Drag to rotate, scroll to zoom. The processor and memory are simplified blocks of the correct outline; every other part uses a real package model. The USB-C connector, microSD socket, eMMC and 32 kHz crystal models come from the LCSC / EasyEDA parts library.",
+        "alt": "Interactive 3D model of the board"
+      },
+      "specs": {
+        "title": "Specifications",
+        "head": [
+          "Item",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "Size",
+            "39.5 × 39.5 mm, four M3 mounting holes"
+          ],
+          [
+            "Layers",
+            "8 (top, ground, signal + 1.8 V, signal, power, signal, ground + NPU rail, bottom)"
+          ],
+          [
+            "Processor",
+            "Rockchip RV1126, 409-ball 0.65 mm pitch"
+          ],
+          [
+            "Memory",
+            "LPDDR3 1 GB, 178-ball"
+          ],
+          [
+            "Storage",
+            "eMMC 5.1 (153-ball) and microSD socket"
+          ],
+          [
+            "Power",
+            "5 V in over USB-C; RK809-2 power management IC plus one SY8089 buck regulator for the logic rail"
+          ],
+          [
+            "Cameras",
+            "Two 22-pin 0.5 mm FFC connectors: one 4-lane MIPI CSI, one 2-lane MIPI CSI"
+          ],
+          [
+            "Video out",
+            "Analog CVBS through an ADV7391 encoder"
+          ],
+          [
+            "Sensors",
+            "ICM-20602 IMU (SPI), BMP280 barometer (I²C)"
+          ],
+          [
+            "I/O on test pads",
+            "Debug UART, two more UARTs, four PWM, I²C, USB host, CVBS, 5 V and 3.3 V"
+          ],
+          [
+            "Parts",
+            "258 footprints, both sides populated; passives mostly 0201 and 0402"
+          ],
+          [
+            "Design rules",
+            "0.09 mm track and gap, 0.35 mm via with 0.15 mm drill, through vias only, 41 vias in BGA pads"
+          ],
+          [
+            "Tools",
+            "KiCad 10"
+          ]
+        ],
+        "top": {
+          "alt": "Top side render of the Vision RV1126 board",
+          "title": "Top side",
+          "body": "Processor, memory, power management IC and the 4-lane camera connector."
+        },
+        "bottom": {
+          "alt": "Bottom side render of the Vision RV1126 board",
+          "title": "Bottom side",
+          "body": "USB-C, microSD socket, eMMC and the 2-lane camera connector."
+        }
+      },
+      "connectors": {
+        "title": "Connectors and test pads",
+        "head": [
+          "Reference",
+          "Function",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "J1",
+            "USB-C",
+            "5 V input and USB OTG data"
+          ],
+          [
+            "J2",
+            "microSD",
+            "Bottom side"
+          ],
+          [
+            "J3",
+            "Camera 0, 4-lane MIPI CSI",
+            "22-pin 0.5 mm FFC, Raspberry Pi 22-pin pin order, 3.3 V on pin 22"
+          ],
+          [
+            "J4",
+            "Camera 1, 2-lane MIPI CSI",
+            "22-pin 0.5 mm FFC, bottom side"
+          ],
+          [
+            "SW1 / SW2",
+            "Reset / Boot",
+            "Push buttons"
+          ],
+          [
+            "D2 / D3",
+            "Green / red LED",
+            "Activity and status"
+          ]
+        ],
+        "padsTitle": "Test pads",
+        "padsHead": [
+          "Pad",
+          "Signal"
+        ],
+        "padsRows": [
+          [
+            "TP1",
+            "5 V system"
+          ],
+          [
+            "TP3",
+            "Power-on key"
+          ],
+          [
+            "TP4 – TP7",
+            "PWM0 – PWM3"
+          ],
+          [
+            "TP8 / TP9",
+            "Debug UART TX / RX"
+          ],
+          [
+            "TP10 / TP11",
+            "UART3 TX / RX"
+          ],
+          [
+            "TP15 / TP16",
+            "UART0 TX / RX"
+          ],
+          [
+            "TP17",
+            "CVBS video out"
+          ],
+          [
+            "TP19 / TP20",
+            "USB host D+ / D−"
+          ],
+          [
+            "TP21",
+            "5 V"
+          ],
+          [
+            "TP23 / TP24",
+            "I²C3 SCL / SDA"
+          ],
+          [
+            "TP25",
+            "3.3 V"
+          ],
+          [
+            "TP2, 12 – 14, 18, 22",
+            "Ground"
+          ]
+        ]
+      },
+      "design": {
+        "title": "Design notes",
+        "items": [
+          "Schematic: the processor, memory and power sections follow Rockchip's RV1126 reference design. LPDDR3 data-bit order, address and control mapping, and the RK809-2 rail assignment were checked against it. Passive values, strap pins and the peripherals were not checked line by line.",
+          "Memory routing: the 59 timing-critical LPDDR3 nets were planned by hand, lane by lane, between the processor and memory.",
+          "Everything else: a purpose-written path finder routed the remaining nets with exact clearance checks, lifting and re-laying tracks when a pin was boxed in.",
+          "Power: core rails are fixed plane regions. Memory supply, ARM and logic rails sit on the power layer, the NPU rail on part of the second ground layer, and 3.3 V fills the rest. The 5 V trunk is 0.4 mm wide.",
+          "Form factor: board size, mounting holes and connector positions follow the StingBee Vision V1.4 onboard computer, so it fits the same mounts. This is an independent design, not affiliated with or endorsed by StingBee, and it was not derived from their design files."
+        ]
+      },
+      "issues": {
+        "title": "Known issues",
+        "intro": "The layout passes KiCad's design rule check with no clearance or short errors, but it has known weak points. Treat it as a design study, not a proven product.",
+        "head": [
+          "Issue",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "DDR lengths are not matched",
+            "Spread of 4 to 8 mm within each data byte and 16 mm across address and control lines; strobe pairs differ by up to 2.5 mm. The memory may only work at reduced speed."
+          ],
+          [
+            "Never checked by a manufacturer",
+            "0.09 mm tracks, 0.15 mm drills, vias in BGA pads and plane webs of about 0.1 mm between vias are all at the edge of standard capability."
+          ],
+          [
+            "Supply currents not verified",
+            "The 5 V, buck output and 3.3 V system nets still have 0.09 mm sections near the power management IC, backed by patchy copper pours. No current or voltage-drop calculation was done."
+          ],
+          [
+            "1.8 V distribution",
+            "Shares an inner layer with signals and is stitched together from many pieces by tracks."
+          ],
+          [
+            "One unconnected ground ball",
+            "Processor ball AA10, one of about a hundred ground balls."
+          ],
+          [
+            "Tight assembly spacing",
+            "The eMMC courtyard overlaps the microSD socket's and one camera connector's; four mounting-hole pads fall inside a courtyard."
+          ],
+          [
+            "No controlled impedance",
+            "USB, MIPI and DDR pairs are not routed as coupled, impedance-controlled pairs."
+          ],
+          [
+            "Decoupling placement",
+            "Several decoupling capacitors sit far from the chips they serve."
+          ]
+        ]
+      },
+      "cta": {
+        "title": "Questions about the board?",
+        "body": "Write to me and I'll answer.",
+        "email": "Email me"
+      },
+      "disclaimer": "Shown for demonstration only. Product and company names are trademarks of their respective owners."
     }
   }
 }

@@ -50,6 +50,13 @@ export const MS350DH_PHOTOS = {
   pinout: shot("pinout", "camview-bench-pinout.webp", 1200, 692),
 } as const
 
+export const VISION_RV1126 = {
+  angle: shot("angle", "vision-rv1126-angle.webp", 1568, 1064),
+  top: shot("top", "vision-rv1126-top.webp", 1376, 1376),
+  bottom: shot("bottom", "vision-rv1126-bottom.webp", 1376, 1376),
+  model: "/models/vision-rv1126.glb",
+} as const
+
 export const CAMERA_UI = {
   login: shot("login", "camera-ui-login.webp", 820, 740),
   basic: shot("basic", "camera-ui-network-basic.webp", 1520, 980),

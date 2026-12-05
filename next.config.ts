@@ -6,6 +6,12 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
   async redirects() {
     return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "hardware.pavlokostiuk.cloud" }],
+        destination: "https://pavlokostiuk.cloud/en/guides/vision-rv1126",
+        permanent: true,
+      },
       { source: "/", destination: "/en", permanent: false },
       { source: "/ecommerce", destination: "/en/ecommerce", permanent: false },
       { source: "/index.html", destination: "/en", permanent: true },

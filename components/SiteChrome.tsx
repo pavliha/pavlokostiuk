@@ -10,12 +10,12 @@ const GLOBAL_NAV = [
   { key: "ecommerce", href: "/ecommerce", accent: true },
   { key: "price", href: "/ecommerce#price", accent: false },
   { key: "prototype", href: "/ecommerce#prototype", accent: false },
+  { key: "guides", href: "/guides", accent: false },
   { key: "about", href: "/about", accent: false },
 ] as const
 
 const FOOTER_NAV = [
   ...GLOBAL_NAV,
-  { key: "guides", href: "/guides", accent: false },
   { key: "contact", href: "/#contact", accent: false },
 ] as const
 

@@ -109,9 +109,46 @@ test("the mobile sticky call bar hides at the top and shows after a screen", asy
   await expect(bar).not.toHaveClass(/translate-y-full/)
 })
 
+test.describe("guides", () => {
+  test("the header links to the guides index, which lists every guide", async ({ page }) => {
+    await page.goto("/en")
+    await page.getByRole("navigation").first().getByRole("link", { name: "Guides" }).click()
+    await expect(page).toHaveURL(/\/en\/guides$/)
+    await expect(page.getByRole("link", { name: /MS350DH-USB camera board/ })).toBeVisible()
+    await expect(page.getByRole("link", { name: /Vision RV1126 onboard computer/ })).toBeVisible()
+  })
+
+  LOCALES.forEach((locale) => {
+    test(`${locale} Vision RV1126 guide renders its tables and loads the 3D model`, async ({ page }) => {
+      const errors: string[] = []
+      page.on("pageerror", (error) => errors.push(error.message))
+
+      await page.goto(`/${locale}/guides/vision-rv1126`)
+      await expect(page.locator("html")).toHaveAttribute("lang", locale)
+      await expect(page.getByRole("heading", { level: 1 })).toContainText("Vision RV1126")
+      await expect(page.getByRole("table")).toHaveCount(4)
+      await page.locator("model-viewer").scrollIntoViewIfNeeded()
+      await expect
+        .poll(() => page.locator("model-viewer").evaluate((viewer) => (viewer as HTMLElement & { loaded: boolean }).loaded))
+        .toBe(true)
+
+      expect(errors).toEqual([])
+    })
+  })
+
+  test("the old hardware subdomain redirects permanently to the guide", async ({ request }) => {
+    const response = await request.get("/assets/board.glb", {
+      headers: { host: "hardware.pavlokostiuk.cloud" },
+      maxRedirects: 0,
+    })
+    expect(response.status()).toBe(308)
+    expect(response.headers().location).toBe("https://pavlokostiuk.cloud/en/guides/vision-rv1126")
+  })
+})
+
 test("no page overflows horizontally at 375px", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
-  for (const path of ["/en", "/en/ecommerce", "/ka/ecommerce", "/ru/ecommerce"]) {
+  for (const path of ["/en", "/en/ecommerce", "/ka/ecommerce", "/ru/ecommerce", "/en/guides/vision-rv1126", "/ka/guides/vision-rv1126"]) {
     await page.goto(path)
     const overflows = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,

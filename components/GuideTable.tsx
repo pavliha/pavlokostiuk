@@ -18,9 +18,9 @@ const GuideTable = ({
 }: {
   head: readonly string[]
   rows: readonly (readonly string[])[]
-  statuses: readonly GuideStatus[]
+  statuses?: readonly GuideStatus[]
 }) => {
-  if (statuses.length !== rows.length) {
+  if (statuses && statuses.length !== rows.length) {
     throw new Error(`GuideTable got ${rows.length} rows but ${statuses.length} statuses`)
   }
 
@@ -38,12 +38,12 @@ const GuideTable = ({
         </TableHeader>
         <TableBody>
           {rows.map((row, rowIndex) => {
-            const status = STATUS_ICONS[statuses[rowIndex]]
+            const status = statuses && STATUS_ICONS[statuses[rowIndex]]
             return (
               <TableRow key={row[0]}>
                 {row.map((cell, i) => (
                   <TableCell key={i} className="px-4 py-3 whitespace-normal align-top text-foreground/90">
-                    {i === row.length - 1 ? (
+                    {status && i === row.length - 1 ? (
                       <span className="flex gap-2">
                         <status.icon aria-hidden="true" className={cn("mt-[0.2em] size-[1.1em] shrink-0", status.className)} />
                         <span>{cell}</span>
