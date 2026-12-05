@@ -50,6 +50,12 @@ export const MS350DH_PHOTOS = {
   pinout: shot("pinout", "camview-bench-pinout.webp", 1200, 692),
 } as const
 
+export const UZ801_PHOTOS = {
+  board: shot("board", "uz801-board.webp", 1600, 736),
+  label: shot("label", "uz801-label.webp", 1200, 676),
+  leds: shot("leds", "uz801-leds.webp", 1010, 450),
+} as const
+
 export const VISION_RV1126 = {
   angle: shot("angle", "vision-rv1126-angle.webp", 1568, 1064),
   top: shot("top", "vision-rv1126-top.webp", 1376, 1376),

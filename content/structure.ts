@@ -122,4 +122,4 @@ export const PROCESS_KEYS = ["talk", "seeData", "shape", "launch"] as const
 
 export const CALL_KEYS = ["bring", "cover", "leave"] as const
 
-export const GUIDE_KEYS = ["ms350dh", "vision-rv1126"] as const
+export const GUIDE_KEYS = ["ms350dh", "vision-rv1126", "uz801-openstick"] as const

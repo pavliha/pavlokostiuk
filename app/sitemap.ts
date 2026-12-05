@@ -5,7 +5,7 @@ export const dynamic = "force-static"
 import { locales } from "@/i18n/routing"
 
 const SITE = "https://pavlokostiuk.cloud"
-const PAGES = ["", "/ecommerce", "/about", "/drones", "/guides", "/guides/ms350dh", "/guides/vision-rv1126"] as const
+const PAGES = ["", "/ecommerce", "/about", "/drones", "/guides", "/guides/ms350dh", "/guides/vision-rv1126", "/guides/uz801-openstick"] as const
 
 const sitemap = (): MetadataRoute.Sitemap =>
   PAGES.flatMap((page) =>

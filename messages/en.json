@@ -1676,6 +1676,212 @@
         "email": "Email me"
       },
       "disclaimer": "Shown for demonstration only. Product and company names are trademarks of their respective owners."
+    },
+    "uz801-openstick": {
+      "meta": {
+        "title": "UZ801 4G stick: install Debian with OpenStick, using only adb and fastboot",
+        "description": "How to check that a UZ801 LTE stick has the right chip, back up its firmware, flash OpenStick Debian with adb and fastboot, and log in over USB or Wi-Fi."
+      },
+      "card": {
+        "title": "UZ801 4G stick running Debian",
+        "summary": "Check the chip, back up the firmware, flash OpenStick and log in over USB or Wi-Fi."
+      },
+      "hero": {
+        "kicker": "Setup guide",
+        "title": "UZ801 4G stick: turn a $10 LTE dongle into a Debian computer",
+        "intro": "A UZ801 stick has a four-core Qualcomm processor, Wi-Fi and an LTE modem inside. With OpenStick it runs plain Debian 12. I flashed mine from a Mac with adb and fastboot, nothing else.",
+        "points": [
+          "SSH over USB or over the stick's own Wi-Fi",
+          "Debian 12 on a current 6.12 kernel",
+          "No special flashing tool: adb and fastboot only"
+        ],
+        "image": "Get the image",
+        "flash": "Jump to the flash",
+        "imageCaption": "The board inside the case: FY_UZ801_V3.2, with the button and the SIM slot on the right.",
+        "imageAlt": "The blue UZ801 circuit board out of its case, marked FY_UZ801_V3.2, with a Qualcomm PM8916 chip, a small push button and a SIM card slot"
+      },
+      "check": {
+        "title": "Check the stick first",
+        "intro": "Sticks in the same case with the same label are sold with different chips. Only the Qualcomm MSM8916 version can run OpenStick. Plug the stick in and look at how the computer sees it:",
+        "photo": {
+          "alt": "A black LTE 4G WIFI Dongle held in a hand, its label listing SSID 4G-UFI-XX, WIFI KEY 1234567890 and Router IP 192.168.100.1",
+          "title": "The label tells you nothing",
+          "body": "I have two sticks with this exact label. One runs Debian now. The other has a modem-only chip and never will."
+        },
+        "head": [
+          "What you see",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "USB ID 05c6:f00e, and adb devices lists the stick",
+            "An Android stick with the right chip"
+          ],
+          [
+            "The command below prints msm8916",
+            "Confirmed: this guide is for your stick"
+          ],
+          [
+            "USB ID 05c6:f000 or 05c6:6000, and adb sees nothing",
+            "A modem-only chip. OpenStick can't run on it"
+          ],
+          [
+            "A UZ801 board that isn't V3.2",
+            "Probably works with the same image. I haven't tested it"
+          ]
+        ],
+        "command": "Ask the stick which chip it has:"
+      },
+      "needs": {
+        "title": "What you need",
+        "items": [
+          "A UZ801 stick with the MSM8916 chip.",
+          "A computer with adb and fastboot (Android platform-tools). I used a Mac.",
+          "The OpenStick Debian image, a 150 MB zip.",
+          "About 8 GB of free disk space for two backup copies.",
+          "A SIM card if you want mobile data. The install doesn't need one."
+        ]
+      },
+      "backup": {
+        "title": "Back up the stick",
+        "warning": "Flashing erases everything, including the small partitions that hold the modem's calibration and IMEI. Without a backup there is no way back.",
+        "steps": [
+          "Copy the whole storage to your computer. It's 3.6 GB and takes a few minutes.",
+          "Copy it again and compare the two checksums. They should match.",
+          "Save the seven partitions that are unique to your stick. You write them back after flashing."
+        ],
+        "note": "My two copies didn't match: the storage was worn, and 17 small blocks read differently every time. If yours differ too, copy the seven partitions twice and make sure those match. They are the ones that matter."
+      },
+      "flash": {
+        "title": "Flash OpenStick",
+        "intro": "Unzip the image. Inside are aboot.mbn, hyp.mbn, rpm.mbn, sbl1.mbn, tz.mbn, boot.bin, rootfs.bin and gpt_both0.bin. Put your seven backup files in the same folder and run the commands from there.",
+        "warning": "Never stop a fastboot command halfway, and don't unplug the stick while it's writing.",
+        "steps": [
+          "Restart the stick into its bootloader.",
+          "Replace the bootloader with the one from the image and restart. The stick comes back in fastboot, now running the new bootloader.",
+          "Write the new partition table.",
+          "Write the system. rootfs.bin is the big one: it took 7 minutes on my stick.",
+          "Write your seven saved partitions back. The new partition table moved all of them.",
+          "Restart into Debian."
+        ]
+      },
+      "boot": {
+        "title": "First start",
+        "intro": "Within a minute the stick should appear as a USB device and as the Wi-Fi network 4G-UFI-XX.",
+        "photo": {
+          "alt": "The UZ801 board plugged into a USB port, with a blue, a green and an orange LED lit",
+          "title": "Stuck on the first start",
+          "body": "All three LEDs on, no Wi-Fi network and no USB device: this is what the stuck first start looks like."
+        },
+        "steps": [
+          "Wait two minutes. If there's still no Wi-Fi network and no USB device, unplug the stick and plug it back in. Mine hung on the first start and came up in 10 seconds on the second.",
+          "Log in (next section) and grow the system to fill the storage. My stick skipped this because of the stuck first start."
+        ]
+      },
+      "connect": {
+        "title": "Log in",
+        "intro": "The stick's address is 192.168.100.1. The user name is user and the password is 1.",
+        "head": [
+          "Way in",
+          "Works with"
+        ],
+        "rows": [
+          [
+            "Wi-Fi network 4G-UFI-XX, password 1234567890",
+            "Any computer or phone"
+          ],
+          [
+            "USB network, as flashed",
+            "Windows and Linux should work; I haven't tested them. A Mac has no driver for it"
+          ],
+          [
+            "USB network, after the change below",
+            "A Mac"
+          ],
+          [
+            "USB serial port",
+            "Any computer. It opens a root shell without a password"
+          ]
+        ],
+        "macTitle": "USB network on a Mac",
+        "macIntro": "As flashed, the stick offers a USB network type that macOS doesn't support. Switch it once through the serial port:",
+        "macSteps": [
+          "Open the serial port and press Enter to get a prompt.",
+          "Switch the USB network type from RNDIS to NCM.",
+          "Restart. The Mac now gets an address from the stick."
+        ]
+      },
+      "result": {
+        "title": "What you get",
+        "head": [
+          "Item",
+          "Detail"
+        ],
+        "rows": [
+          [
+            "System",
+            "Debian 12, Linux kernel 6.12"
+          ],
+          [
+            "Processor",
+            "Qualcomm MSM8916, four 64-bit ARM cores"
+          ],
+          [
+            "Memory",
+            "381 MB"
+          ],
+          [
+            "Storage",
+            "3.4 GB, with 2.8 GB free after the install"
+          ],
+          [
+            "Network",
+            "Wi-Fi hotspot, USB network, LTE modem"
+          ]
+        ],
+        "testedTitle": "What I tested",
+        "testedHead": [
+          "Feature",
+          "Result"
+        ],
+        "testedRows": [
+          [
+            "SSH over USB and over Wi-Fi",
+            "Works"
+          ],
+          [
+            "Wi-Fi hotspot",
+            "Works"
+          ],
+          [
+            "Modem",
+            "Detected, IMEI intact"
+          ],
+          [
+            "Mobile data with a SIM",
+            "Not tested yet"
+          ],
+          [
+            "Bluetooth",
+            "Not tested yet"
+          ]
+        ]
+      },
+      "know": {
+        "title": "Good to know",
+        "items": [
+          "Change the password with passwd before the stick touches a real network.",
+          "If something goes wrong, hold the button next to the SIM slot while you plug the stick in, and keep holding for 5 seconds. That forces fastboot, and you can flash again.",
+          "The storage in these sticks may already be worn out. Don't keep anything important on it.",
+          "There is one USB port, and it is also the power plug."
+        ],
+        "credit": "The image comes from the OpenStick-Builder project. This page is my own notes and isn't affiliated with it."
+      },
+      "cta": {
+        "title": "Stuck?",
+        "body": "Write to me and I'll help you get it running.",
+        "email": "Email me"
+      }
     }
   }
 }

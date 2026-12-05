@@ -116,6 +116,23 @@ test.describe("guides", () => {
     await expect(page).toHaveURL(/\/en\/guides$/)
     await expect(page.getByRole("link", { name: /MS350DH-USB camera board/ })).toBeVisible()
     await expect(page.getByRole("link", { name: /Vision RV1126 onboard computer/ })).toBeVisible()
+    await expect(page.getByRole("link", { name: /UZ801 4G stick running Debian/ })).toBeVisible()
+  })
+
+  LOCALES.forEach((locale) => {
+    test(`${locale} UZ801 guide renders its tables, photos and commands`, async ({ page }) => {
+      const errors: string[] = []
+      page.on("pageerror", (error) => errors.push(error.message))
+
+      await page.goto(`/${locale}/guides/uz801-openstick`)
+      await expect(page.locator("html")).toHaveAttribute("lang", locale)
+      await expect(page.getByRole("heading", { level: 1 })).toContainText("UZ801")
+      await expect(page.getByRole("table")).toHaveCount(4)
+      await expect(page.getByRole("img")).toHaveCount(3)
+      await expect(page.getByText("fastboot flash rootfs rootfs.bin")).toBeVisible()
+
+      expect(errors).toEqual([])
+    })
   })
 
   LOCALES.forEach((locale) => {
@@ -151,7 +168,7 @@ test.describe("guides", () => {
 
 test("no page overflows horizontally at 375px", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
-  for (const path of ["/en", "/en/ecommerce", "/ka/ecommerce", "/ru/ecommerce", "/en/guides/vision-rv1126", "/ka/guides/vision-rv1126"]) {
+  for (const path of ["/en", "/en/ecommerce", "/ka/ecommerce", "/ru/ecommerce", "/en/guides/vision-rv1126", "/ka/guides/vision-rv1126", "/en/guides/uz801-openstick", "/ka/guides/uz801-openstick"]) {
     await page.goto(path)
     const overflows = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
