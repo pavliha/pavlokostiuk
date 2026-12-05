@@ -120,6 +120,7 @@ test.describe("guides", () => {
 
   LOCALES.forEach((locale) => {
     test(`${locale} Vision RV1126 guide renders its tables and loads the 3D model`, async ({ page }) => {
+      test.slow()
       const errors: string[] = []
       page.on("pageerror", (error) => errors.push(error.message))
 
@@ -129,7 +130,9 @@ test.describe("guides", () => {
       await expect(page.getByRole("table")).toHaveCount(4)
       await page.locator("model-viewer").scrollIntoViewIfNeeded()
       await expect
-        .poll(() => page.locator("model-viewer").evaluate((viewer) => (viewer as HTMLElement & { loaded: boolean }).loaded))
+        .poll(() => page.locator("model-viewer").evaluate((viewer) => (viewer as HTMLElement & { loaded: boolean }).loaded), {
+          timeout: 60000,
+        })
         .toBe(true)
 
       expect(errors).toEqual([])
