@@ -1404,7 +1404,7 @@
         },
         "limitsTitle": "Good to know",
         "limits": [
-          "There's no sound.",
+          "Sound comes from the phone's microphone, not the camera.",
           "Live view pauses when you leave the app; recording keeps going.",
           "If the cable comes out, the video so far is saved, but recording stops."
         ]
